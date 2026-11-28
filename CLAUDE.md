@@ -80,7 +80,10 @@ alle drei gelten müssen — zwei davon waren bis zum 28.11.2026 verletzt:
    helle Kante dadurch unten rechts, auf der Schattenseite. Darum als
    gegenrotierter Verlauf mit `.mask { Capsule().strokeBorder(…) }`.
 3. **Der Schattenwurf auch.** `.shadow` zeichnet im Koordinatensystem des
-   Blattes, und `rotationEffect` dreht ihn mit. Ein fester Versatz `(0, 1)`
+   Blattes, und `rotationEffect` dreht ihn mit — Apple schreibt dazu
+   „Rotates a view's **rendered output**" bzw. „A view with rotated
+   content", und `.shadow` liefert „a view that adds a shadow to this
+   view". Der Schatten ist Teil dieser Ausgabe. Ein fester Versatz `(0, 1)`
    zeigte je Blatt woandershin — beim Blatt auf 6 Uhr nach **oben**. Der
    Weltversatz wird mit `GlassPetal.schattenX/Y(winkel:laenge:)` um
    `-winkel` zurückgedreht.

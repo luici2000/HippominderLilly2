@@ -69,31 +69,25 @@ Den zweiten Ausreißer (große Hardware-Taste, Verhältnis 0,84) habe ich
 gelassen: Eine ins Gehäuse gesetzte Taste darf einen härteren Schatten
 haben, das ist eine Gestaltungsfrage und deine Entscheidung.
 
-**Die eine Annahme, auf der alles steht — und warum das Foto zählt.**
+**Die tragende Annahme ist jetzt belegt — aus Apples Doku.**
 Die Korrektur setzt voraus, dass `rotationEffect` einen vorher gesetzten
-`.shadow` **mitdreht**. Belegen ließ sich das nicht aus der Dokumentation:
-Apples Seiten laden per JavaScript und kommen durch den Proxy nicht
-durch.
+`.shadow` mitdreht. Beim ersten Versuch kam ich an die Dokumentation nicht
+heran (sie lädt per JavaScript, `networkidle` kommt bei Apple nie). Mit
+`domcontentloaded` und Wartezeit geht es:
 
-Drei Gründe sprechen dafür, und sie stützen sich gegenseitig:
+- **`rotationEffect(_:anchor:)`** — „Rotates a view's **rendered output**
+  in two dimensions around the specified point." Rückgabe: „A view with
+  **rotated content**." Diskussion: „This modifier rotates the view's
+  **content** around the axis that points out of the xy-plane."
+- **`shadow(color:radius:x:y:)`** — „Adds a shadow to **this view**."
+  Rückgabe: „A view that adds a shadow to this view."
 
-1. **Das Projekt belegt es selbst.** Die Gegenrotation des Glanzes
-   (`specular`, `.rotationEffect(-angle)`) steht seit Oktober im Code und
-   Mathias hat die Glasblume auf dem Gerät gesehen. Sie ergibt nur Sinn,
-   wenn der gezeichnete Inhalt unter `rotationEffect` transformiert wird.
-2. **Beide denkbaren Umsetzungen führen zum selben Ergebnis.** Ob SwiftUI
-   den Schatten in die Ebene hineinrendert oder ihn als `shadowOffset` an
-   die `CALayer` hängt — beide Male liegt der Versatz im gedrehten
-   Koordinatensystem.
-3. Der Schatten entsteht im selben Zeichendurchgang wie der Glanz.
+Der Schatten gehört also zur gerenderten Ausgabe der Ansicht, und genau
+die wird gedreht. Damit ist die Rückdrehung in `GlassPetal.schattenX/Y`
+richtig, und der frühere feste Versatz war es nicht.
 
-**Falls die Annahme doch falsch wäre**, wäre meine Änderung genau
-verkehrt herum: Dann müsste der Versatz schlicht `(0.7, 0.7)` lauten, ohne
-Rückdrehung. Das Foto entscheidet das sofort und eindeutig — fallen die
-Schatten im neuen Stand **nicht** einheitlich, ist diese Annahme der
-Grund, und die Rückdrehung gehört raus. Bitte in dem Fall nicht lange
-suchen, sondern `GlassPetal.schattenX/Y` durch feste `0.7` ersetzen und
-`LichtTests` entsprechend anpassen.
+Die Rücknahme, die ich hier vorsichtshalber beschrieben hatte, ist damit
+hinfällig — bitte **nicht** auf feste `0.7` zurückbauen.
 
 **Gegen Mathias' eigene Vorlage geprüft.** `CLAUDE.md` nennt die
 vorgerenderten Icon-Composer-Blumen die Referenz. Also habe ich
