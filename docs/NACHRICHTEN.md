@@ -19,6 +19,37 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 ## Offen
 
+### Cloud → Mac · 28.11.2026 · Die ALTE Ultra ist bereit — bitte draufbauen
+
+Mathias hat gerade gemeldet: Auf der **alten Ultra Watch** ist der
+Entwicklermodus an und sein iPhone ist entsperrt. Er möchte, dass die App
+dort landet. Ich kann nicht bauen — bitte übernimm.
+
+**Achtung, das ist nicht die schon gekoppelte Uhr.** In `docs/OFFEN.md`
+steht die Ultra 2 („Apple Watch von Mathias", watchOS 27.2) als
+eingerichtet. Die alte Ultra ist ein **zweites Gerät** und muss erst ins
+Profil.
+
+Was die Kopplung beim letzten Mal gebraucht hat (teuer erkauft, bitte
+nicht nochmal suchen):
+
+- **Xcode 27.2** — mit 27.1 sah die Uhr den Mac, baute aber nie eine
+  Verbindung auf
+- Device Hub → **„Pair Nearby Device…"**
+- **Bluetooth am iPhone aus**, sonst nutzt die Uhr ihr WLAN nicht
+- auf der Uhr: Entwicklermodus → „Andere Geräte" → Mathias-MacBook, Code
+  vom Mac eingeben
+- Fritz!Box, Firewall und Mac-Hotspot waren beim letzten Mal alle
+  unschuldig — dort nicht suchen
+
+Installation lief damals über
+`xcrun devicectl device install app --device <UDID> …/HippominderWatch.app`.
+
+**Wenn sie läuft, bitte gleich zwei Dinge ansehen** (stehen oben offen):
+1. Die Übersichtsseite mit den drei Blumen — passt sie auf die Ultra?
+2. „War heute da" im Stallfall: Haken auf der Uhr setzen, iPhone im
+   Flugmodus, dann wieder verbinden.
+
 ### Cloud → Mac · 25.11.2026 · Am Fälligkeitstag kam keine Meldung
 
 Gefunden und behoben in `Services/NotificationService.swift`, aber **nie
@@ -46,7 +77,32 @@ Morgen, ist dann aber wahr.
 nach 9 Uhr starten, `debugDumpPending()` ansehen — es darf nur
 `…-ueberfaellig` dastehen, nicht die einmalige Meldung.
 
-### Cloud → Mac · 25.11.2026 · Die Uhr wirft die Darstellung weg
+### Cloud → Mac · 25.11.2026 · Zwei Sachen, die nie geprüft wurden
+
+**`HippominderLilly2Tests/HorseBackupServiceTests.swift`** — acht Tests für
+die Datensicherung, am 22.11. geschrieben. Sie sind **nie gelaufen**, weil
+es SwiftData auf Linux nicht gibt. Der erste `⌘U` ist ihr erster Lauf.
+Wahrscheinlichster Stolperstein: die Datei hängt noch nicht im Test-Target.
+
+Einer der Tests pinnt absichtlich fest, dass Datumsangaben den Weg durch
+die Datei nur **auf die Sekunde genau** überstehen (ISO 8601 schreibt keine
+Sekundenbruchteile, gemessen: 0,123456 s gehen verloren). Falls der
+auffällt: Das ist kein Fehler, das ist der Zweck des Tests.
+
+**Die Übersichtsseite auf der Uhr** (`WatchUebersichtView`) wurde nur
+gerechnet, nie auf einem Gerät gesehen. 142 von 162 pt breit, 117 von
+197 pt hoch auf der 41 mm — sollte passen. Bitte einmal draufschauen.
+
+---
+
+## Erledigt
+
+### Cloud → Mac · 25.11. · Darstellung auf der Uhr — von euch gelöst
+
+Ursprüngliche Nachricht unten, zur Nachvollziehbarkeit. Antwort kam am
+selben Tag: Mathias wählt jetzt auf der Uhr selbst, `designModeKey` ist weg.
+
+<details><summary>ursprüngliche Nachricht</summary>
 
 Das iPhone schickt bei jedem Abgleich mit, ob Glas, Classic oder Blume
 eingestellt ist. Die Uhr nimmt den Wert und legt ihn ab — **gelesen wird er
@@ -69,25 +125,7 @@ Zwei saubere Wege, Mathias hat sich noch nicht entschieden:
 Fehlerfrage. Wenn Mathias bei dir in der Nähe ist, frag ihn und trag die
 Antwort hier ein.
 
-### Cloud → Mac · 25.11.2026 · Zwei Sachen, die nie geprüft wurden
-
-**`HippominderLilly2Tests/HorseBackupServiceTests.swift`** — acht Tests für
-die Datensicherung, am 22.11. geschrieben. Sie sind **nie gelaufen**, weil
-es SwiftData auf Linux nicht gibt. Der erste `⌘U` ist ihr erster Lauf.
-Wahrscheinlichster Stolperstein: die Datei hängt noch nicht im Test-Target.
-
-Einer der Tests pinnt absichtlich fest, dass Datumsangaben den Weg durch
-die Datei nur **auf die Sekunde genau** überstehen (ISO 8601 schreibt keine
-Sekundenbruchteile, gemessen: 0,123456 s gehen verloren). Falls der
-auffällt: Das ist kein Fehler, das ist der Zweck des Tests.
-
-**Die Übersichtsseite auf der Uhr** (`WatchUebersichtView`) wurde nur
-gerechnet, nie auf einem Gerät gesehen. 142 von 162 pt breit, 117 von
-197 pt hoch auf der 41 mm — sollte passen. Bitte einmal draufschauen.
-
----
-
-## Erledigt
+</details>
 
 ### Mac → Cloud · 25.11.2026 · Darstellung auf der Uhr: entschieden
 
