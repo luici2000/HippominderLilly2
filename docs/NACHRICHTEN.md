@@ -69,6 +69,29 @@ Den zweiten Ausreißer (große Hardware-Taste, Verhältnis 0,84) habe ich
 gelassen: Eine ins Gehäuse gesetzte Taste darf einen härteren Schatten
 haben, das ist eine Gestaltungsfrage und deine Entscheidung.
 
+**Gegen Mathias' eigene Vorlage geprüft.** `CLAUDE.md` nennt die
+vorgerenderten Icon-Composer-Blumen die Referenz. Also habe ich
+`flower_12d_hellblau.png` vermessen: je Blatt den Schwerpunkt der hellsten
+zwanzig Prozent, das ist der Glanz.
+
+| | mittlere Richtung | Streuung | vom Soll |
+|---|---|---|---|
+| Vorlage (Glanz) | 211° | **24°** | 14° |
+| alter Code (Schatten) | 225° | **127°** | 180° |
+| neuer Code (Schatten) | 44° | **9°** | 1° |
+
+Entscheidend ist die Streuung, nicht der Mittelwert: Eine Lampe heißt
+kleine Streuung. Seine Vorlage liegt bei 24° — eine Lampe, oben links,
+etwa 14° flacher als die nominellen 45°. Der alte Code streute 127°, das
+Licht wanderte mit. Der neue liegt bei 9°.
+
+Dass der alte Code im Mittel bei 225° landete, ist der Treppenwitz:
+Genau aus dieser Richtung kommt das Licht. Die Schatten zeigten im Schnitt
+**zur Lampe hin**.
+
+Damit stimmt der Code jetzt mit dem überein, was Mathias selbst gerendert
+hat — und das ist echtes Rendering, nicht meine Nachstellung.
+
 **Gemessen, nicht nur gerechnet.** Die Korrektur wurde inzwischen an
 echten Bildpunkten nachgewiesen: ein einzelnes Blatt je Winkel, gerendert
 von einer Browser-Engine mit echtem Schlagschatten, auf gleichmäßigem
