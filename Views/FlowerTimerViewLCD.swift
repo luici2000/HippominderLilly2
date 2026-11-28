@@ -219,7 +219,7 @@ struct LCDPanel<Content: View>: View {
                     RoundedRectangle(cornerRadius: 17, style: .continuous)
                         .strokeBorder(Color.black.opacity(0.1), lineWidth: 0.5)
                 }
-                .shadow(color: .black.opacity(0.18), radius: 6, x: 2, y: 4)
+                .shadow(color: .black.opacity(0.18), radius: 6, x: 3.2, y: 3.2)
         }
         .onAppear { syncBell() }
         // Ohne das bliebe die Glocke haengen, wenn ein Termin erledigt oder

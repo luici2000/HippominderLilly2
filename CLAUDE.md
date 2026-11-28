@@ -70,8 +70,26 @@ Auch die Pferdeliste (`MiniRose` in `ContentView.swift`) und die Uhr
 eines Ampelpunkts oder Balkens. Unter etwa 30 pt lassen sich die zwölf
 Blätter nicht mehr zählen; das wurde durch Rendern geprüft.
 
-Lichteinfall überall **−45°** (oben links). Bei gedrehten Blättern wird
-der Glanz gegenrotiert, sonst wandert das Licht mit.
+Lichteinfall überall **−45°** (oben links). Daraus folgen drei Regeln, die
+alle drei gelten müssen — zwei davon waren bis zum 28.11.2026 verletzt:
+
+1. **Glanz gegenrotiert.** Bei gedrehten Blättern `-angle`, sonst wandert
+   das Licht mit.
+2. **Die helle Kante auch.** Ein `strokeBorder` mit festem
+   `.topLeading → .bottomTrailing` dreht mit dem Blatt: auf 6 Uhr saß die
+   helle Kante dadurch unten rechts, auf der Schattenseite. Darum als
+   gegenrotierter Verlauf mit `.mask { Capsule().strokeBorder(…) }`.
+3. **Der Schattenwurf auch.** `.shadow` zeichnet im Koordinatensystem des
+   Blattes, und `rotationEffect` dreht ihn mit. Ein fester Versatz `(0, 1)`
+   zeigte je Blatt woandershin — beim Blatt auf 6 Uhr nach **oben**. Der
+   Weltversatz wird mit `GlassPetal.schattenX/Y(winkel:laenge:)` um
+   `-winkel` zurückgedreht.
+
+Bei allem, was nicht mitdreht, gilt schlicht: Schatten nach unten rechts,
+waagrechter und senkrechter Anteil **gleich groß** (`x: 1.6, y: 1.6`, nicht
+`x: 1, y: 2`). Ausgenommen sind Schatten, die kein Sonnenlicht abbilden:
+Lesbarkeitsschatten hinter Text auf einem Foto und der ganz enge
+Kontaktschatten unter einer Taste dürfen senkrecht bleiben.
 
 ## Fallen
 

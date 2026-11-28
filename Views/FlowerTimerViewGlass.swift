@@ -39,34 +39,18 @@ struct GlassPetal: View {
                 .fill(.ultraThinMaterial)
                 .overlay { Capsule().fill(tint.opacity(0.85)) }
                 .overlay { specular(strength: 0.6) }
-                .overlay {
-                    Capsule().strokeBorder(
-                        LinearGradient(
-                            colors: [.white.opacity(0.6), .white.opacity(0.2)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        ),
-                        lineWidth: 1
-                    )
-                }
+                .overlay { kante(hell: 0.6, dunkel: 0.2) }
                 // Dunkler Saum: gibt dem Blatt auch vor hellem Foto eine Kante
-                .shadow(color: .black.opacity(0.5), radius: 2.5, x: 0, y: 1)
+                .shadow(color: .black.opacity(0.5), radius: 2.5,
+                        x: Self.schattenX(angle, laenge: 1), y: Self.schattenY(angle, laenge: 1))
         } else {
             // Klares Fensterglas - nur Kontur, maximaler Kontrast zum gefuellten
             Capsule()
                 .fill(.black.opacity(0.1))
                 .overlay { specular(strength: 0.3) }
-                .overlay {
-                    Capsule().strokeBorder(
-                        LinearGradient(
-                            colors: [.white.opacity(0.65), .white.opacity(0.28)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        ),
-                        lineWidth: 1
-                    )
-                }
-                .shadow(color: .black.opacity(0.35), radius: 1.5, x: 0, y: 1)
+                .overlay { kante(hell: 0.65, dunkel: 0.28) }
+                .shadow(color: .black.opacity(0.35), radius: 1.5,
+                        x: Self.schattenX(angle, laenge: 1), y: Self.schattenY(angle, laenge: 1))
         }
     }
 
@@ -84,6 +68,42 @@ struct GlassPetal: View {
         .rotationEffect(.degrees(-angle))
         .scaleEffect(2.6)
         .clipShape(Capsule())
+    }
+
+    /// Die helle Kante gehoert dorthin, wo das Blatt dem Licht zugewandt ist.
+    ///
+    /// Vorher lief der Verlauf fest von oben links nach unten rechts - im
+    /// Koordinatensystem des Blattes. Das dreht mit: beim Blatt auf 6 Uhr
+    /// sass die helle Kante damit unten rechts, also auf der Schattenseite.
+    /// Gegenrotiert wie der Glanz liegt sie bei allen zwoelf gleich.
+    private func kante(hell: Double, dunkel: Double) -> some View {
+        LinearGradient(
+            colors: [.white.opacity(hell), .white.opacity(dunkel)],
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+        )
+        .rotationEffect(.degrees(-angle))
+        .scaleEffect(2.6)
+        .mask { Capsule().strokeBorder(lineWidth: 1) }
+    }
+
+    // MARK: - Schattenwurf
+
+    /// Der Schatten faellt immer nach unten rechts - auch beim gedrehten Blatt.
+    ///
+    /// `.shadow` zeichnet im Koordinatensystem des Blattes, und das dreht der
+    /// Blumenkranz anschliessend mit. Ein fester Versatz (0, 1) zeigte darum
+    /// je Blatt woandershin: beim Blatt auf 6 Uhr nach **oben**. Deshalb wird
+    /// der Weltversatz hier um -Winkel zurueckgedreht, damit die Drehung ihn
+    /// wieder geradebiegt.
+    static func schattenX(_ winkel: Double, laenge: CGFloat) -> CGFloat {
+        let r = winkel * .pi / 180
+        return laenge * (cos(.pi / 4) * cos(r) + sin(.pi / 4) * sin(r))
+    }
+
+    static func schattenY(_ winkel: Double, laenge: CGFloat) -> CGFloat {
+        let r = winkel * .pi / 180
+        return laenge * (-cos(.pi / 4) * sin(r) + sin(.pi / 4) * cos(r))
     }
 }
 
@@ -137,10 +157,14 @@ struct GlassStamp: View {
                 .scaledToFit()
                 .foregroundStyle(.black)
                 .frame(width: size * 0.5, height: size * 0.5)
-                .shadow(color: .black.opacity(0.45), radius: 1.5, x: 0, y: 1)
+                // Auch hier unten rechts: der Stempel dreht nicht mit, also
+                // ist der Versatz gleich der Weltrichtung
+                .shadow(color: .black.opacity(0.45), radius: 1.5, x: 0.7, y: 0.7)
         }
         .frame(width: size, height: size)
-        .shadow(color: .black.opacity(0.3), radius: 4, x: 1, y: 2)
+        // War (1, 2) und damit steiler als das Licht - bei -45 Grad sind
+        // waagrechter und senkrechter Anteil gleich gross
+        .shadow(color: .black.opacity(0.3), radius: 4, x: 1.6, y: 1.6)
     }
 }
 

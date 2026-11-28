@@ -44,16 +44,7 @@ struct WatchGlassPetal: View {
                 .fill(WatchGlas.scheibe)
                 .overlay { Capsule().fill(tint.opacity(0.85)) }
                 .overlay { specular(strength: 0.6) }
-                .overlay {
-                    Capsule().strokeBorder(
-                        LinearGradient(
-                            colors: [.white.opacity(0.6), .white.opacity(0.2)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        ),
-                        lineWidth: 1
-                    )
-                }
+                .overlay { kante(hell: 0.6, dunkel: 0.2) }
                 // Kein Schatten je Blatt: zwoelf Schatten sind zwoelf eigene
                 // Zeichendurchgaenge. Der helle Rand oben links setzt das
                 // Blatt auch so ab.
@@ -61,16 +52,7 @@ struct WatchGlassPetal: View {
             Capsule()
                 .fill(.white.opacity(0.06))
                 .overlay { specular(strength: 0.3) }
-                .overlay {
-                    Capsule().strokeBorder(
-                        LinearGradient(
-                            colors: [.white.opacity(0.55), .white.opacity(0.2)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        ),
-                        lineWidth: 1
-                    )
-                }
+                .overlay { kante(hell: 0.55, dunkel: 0.2) }
         }
     }
 
@@ -83,6 +65,23 @@ struct WatchGlassPetal: View {
         .rotationEffect(.degrees(-angle))
         .scaleEffect(2.6)
         .clipShape(Capsule())
+    }
+
+    /// Die helle Kante gehoert dorthin, wo das Blatt dem Licht zugewandt ist.
+    ///
+    /// Vorher lief der Verlauf fest von oben links nach unten rechts - aber
+    /// im Koordinatensystem des Blattes, und das dreht mit. Beim Blatt auf
+    /// 6 Uhr sass die helle Kante damit unten rechts, auf der Schattenseite.
+    /// Gegenrotiert wie der Glanz liegt sie bei allen zwoelf gleich.
+    private func kante(hell: Double, dunkel: Double) -> some View {
+        LinearGradient(
+            colors: [.white.opacity(hell), .white.opacity(dunkel)],
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+        )
+        .rotationEffect(.degrees(-angle))
+        .scaleEffect(2.6)
+        .mask { Capsule().strokeBorder(lineWidth: 1) }
     }
 }
 
@@ -125,10 +124,10 @@ struct WatchGlassStamp: View {
                 .scaledToFit()
                 .foregroundStyle(.black)
                 .frame(width: size * 0.5, height: size * 0.5)
-                .shadow(color: .black.opacity(0.45), radius: 1.5, x: 0, y: 1)
+                .shadow(color: .black.opacity(0.45), radius: 1.5, x: 0.7, y: 0.7)
         }
         .frame(width: size, height: size)
-        .shadow(color: .black.opacity(0.3), radius: 3, x: 1, y: 2)
+        .shadow(color: .black.opacity(0.3), radius: 3, x: 1.2, y: 1.2)
     }
 }
 

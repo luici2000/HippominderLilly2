@@ -136,7 +136,7 @@ struct HardwareStyleButtons: View {
                         lineWidth: 1.2
                     )
             }
-            .shadow(color: .black.opacity(0.30), radius: 2.5, x: 1.5, y: 2.5)
+            .shadow(color: .black.opacity(0.30), radius: 2.5, x: 2.1, y: 2.1)
             .shadow(color: .black.opacity(0.10), radius: 0.5, x: 0, y: 0.5)
     }
 
@@ -197,7 +197,7 @@ struct HardwareStyleButtons: View {
                         lineWidth: 1
                     )
             }
-            .shadow(color: tint.opacity(0.35), radius: 4, x: 1, y: 2)
+            .shadow(color: tint.opacity(0.35), radius: 4, x: 1.6, y: 1.6)
     }
 
     /// Glas: das Zahlenfeld, schwaecher getoent als die Taster.

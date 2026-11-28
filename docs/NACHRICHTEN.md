@@ -19,6 +19,44 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 ## Offen
 
+### Cloud → Mac · 28.11.2026 · Das Licht kam aus zwölf Richtungen
+
+Mathias wollte, dass die Darstellung der tatsächlichen Physik entspricht.
+Beim Nachmessen: Der Glanz war richtig gegenrotiert, zwei andere Dinge
+nicht.
+
+**Der Schattenwurf drehte mit.** `.shadow` zeichnet im Koordinatensystem
+des Blattes, und der Blumenkranz dreht das anschließend mit. Ein fester
+Versatz `(0, 1)` zeigte darum je Blatt woandershin — beim Blatt auf 6 Uhr
+nach **oben**. Durchgerechnet für alle zwölf Winkel; die Schatten strahlten
+radial nach außen, als säße die Lampe mitten in der Blume. Jetzt wird der
+Weltversatz um `-Winkel` zurückgedreht, Gegenprobe gemacht.
+
+**Die helle Kante drehte auch mit.** `strokeBorder` mit festem
+`.topLeading → .bottomTrailing` liegt im Blatt-System. Auf 6 Uhr saß die
+helle Kante damit unten rechts, also auf der Schattenseite. Jetzt
+gegenrotiert wie der Glanz, über eine Maske.
+
+Dasselbe auf der Uhr (`WatchGlassFlower`), dort ohne Schatten — die sind
+wegen des Akkus raus, nur die Kante war betroffen.
+
+**Und drei Schatten waren steiler als das Licht:** die Hardware-Taste
+`(1.5, 2.5)`, das Zahlenfeld `(1, 2)` und das Classic-Gehäuse `(2, 4)`.
+Bei −45° müssen waagrechter und senkrechter Anteil gleich groß sein.
+Längen beibehalten, Richtung korrigiert.
+
+Nicht angefasst: Lesbarkeitsschatten hinter Text auf dem Foto und der enge
+Kontaktschatten unter einer Taste. Die bilden kein Sonnenlicht ab.
+
+Die drei Regeln stehen jetzt in `CLAUDE.md`, damit sie nicht wieder
+einzeln verlorengehen.
+
+**Zu sehen gibt es das nur gebaut.** Ich habe es als SVG nachgestellt und
+der Unterschied ist deutlich — aber `.ultraThinMaterial` und echte
+SwiftUI-Schatten kann ich hier nicht rendern. Bitte beim nächsten Build
+einmal auf die Blume schauen: Fallen alle zwölf Schatten in dieselbe
+Richtung?
+
 ### Cloud → Mac · 28.11.2026 · Widget: drei Stolpersteine, bevor jemand anfängt
 
 Die Datenbrücke fürs Widget (`Models/WidgetBridge.swift`,
