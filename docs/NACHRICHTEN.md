@@ -51,6 +51,24 @@ Kontaktschatten unter einer Taste. Die bilden kein Sonnenlicht ab.
 Die drei Regeln stehen jetzt in `CLAUDE.md`, damit sie nicht wieder
 einzeln verlorengehen.
 
+**Nachtrag, zweite Größe geprüft: Schattenlänge und -schärfe.**
+Bei einer Lampe hängt beides zusammen — was höher schwebt, wirft einen
+längeren *und* weicheren Schatten. Alle dreizehn Gegenstandsschatten im
+Projekt durchgerechnet (Verhältnis Unschärfe zu Länge): Sie liegen
+zwischen 0,84 und 2,50. Ein Ausreißer war ein echter Widerspruch — das
+**gefüllte** Blatt hatte Unschärfe 2,5, das **leere** 1,5, bei identischer
+Form und Höhe. Es sah aus, als läge das gefüllte Blatt höher als das leere
+direkt daneben.
+
+Jetzt beide 1,5. Unterscheiden darf sich nur die Dunkelheit (0,5 gegen
+0,35): mattes Glas hält mehr Licht auf als klares, das ist physikalisch
+richtig. Damit liegt die Blume bei Versatz 1,0 und der Stempel bei 2,26 —
+der Stempel schwebt also darüber, genau wie er gezeichnet ist.
+
+Den zweiten Ausreißer (große Hardware-Taste, Verhältnis 0,84) habe ich
+gelassen: Eine ins Gehäuse gesetzte Taste darf einen härteren Schatten
+haben, das ist eine Gestaltungsfrage und deine Entscheidung.
+
 **Die Physik ist jetzt nachprüfbar, nicht behauptet.**
 `HippominderLilly2Tests/LichtTests.swift` dreht für alle zwölf Blätter den
 eingesetzten Versatz vorwärts — so wie es der Blumenkranz tut — und prüft,

@@ -40,8 +40,15 @@ struct GlassPetal: View {
                 .overlay { Capsule().fill(tint.opacity(0.85)) }
                 .overlay { specular(strength: 0.6) }
                 .overlay { kante(hell: 0.6, dunkel: 0.2) }
-                // Dunkler Saum: gibt dem Blatt auch vor hellem Foto eine Kante
-                .shadow(color: .black.opacity(0.5), radius: 2.5,
+                // Dunkler Saum: gibt dem Blatt auch vor hellem Foto eine Kante.
+                //
+                // Unschaerfe 1.5 wie beim leeren Blatt: beide haben dieselbe
+                // Form und schweben gleich hoch, also wirft auch jedes
+                // denselben Schatten. Vorher waren es 2.5 - das gefuellte
+                // Blatt sah dadurch aus, als laege es hoeher als das leere
+                // daneben. Verschieden sein darf nur die Dunkelheit: mattes
+                // Glas haelt mehr Licht auf als klares.
+                .shadow(color: .black.opacity(0.5), radius: 1.5,
                         x: Self.schattenX(angle, laenge: 1), y: Self.schattenY(angle, laenge: 1))
         } else {
             // Klares Fensterglas - nur Kontur, maximaler Kontrast zum gefuellten
