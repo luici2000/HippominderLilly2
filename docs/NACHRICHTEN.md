@@ -51,11 +51,22 @@ Kontaktschatten unter einer Taste. Die bilden kein Sonnenlicht ab.
 Die drei Regeln stehen jetzt in `CLAUDE.md`, damit sie nicht wieder
 einzeln verlorengehen.
 
-**Zu sehen gibt es das nur gebaut.** Ich habe es als SVG nachgestellt und
-der Unterschied ist deutlich — aber `.ultraThinMaterial` und echte
-SwiftUI-Schatten kann ich hier nicht rendern. Bitte beim nächsten Build
-einmal auf die Blume schauen: Fallen alle zwölf Schatten in dieselbe
-Richtung?
+**Die Physik ist jetzt nachprüfbar, nicht behauptet.**
+`HippominderLilly2Tests/LichtTests.swift` dreht für alle zwölf Blätter den
+eingesetzten Versatz vorwärts — so wie es der Blumenkranz tut — und prüft,
+dass dabei jedes Mal dieselbe Weltrichtung herauskommt, bei gleicher Länge.
+Dazu der Sonderfall 6 Uhr und ein Test, der festhält, warum ein fester
+Versatz falsch wäre. Die Erwartungen habe ich vorher gegen die echten
+Formeln ausgeführt (Swift auf Linux, reine Mathematik): alle fünf treffen
+zu. Beim nächsten `⌘U` laufen sie zum ersten Mal im Testziel.
+
+**Was damit immer noch nicht belegt ist:** wie es aussieht.
+`.ultraThinMaterial` und echte SwiftUI-Schatten kann ich hier nicht
+rendern. Der Test beweist, dass das Licht aus **einer** Richtung kommt —
+nicht, dass die Blume schön ist. Bitte beim nächsten Build einmal
+hinsehen, am besten mit
+`werkzeuge/sim-foto.sh iphone glas-licht -demoHorse -demoDaysAgo 30,120,10`,
+und mir sagen, ob die Schatten einheitlich fallen.
 
 ### Cloud → Mac · 28.11.2026 · Widget: drei Stolpersteine, bevor jemand anfängt
 
