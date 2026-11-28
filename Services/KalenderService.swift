@@ -116,7 +116,15 @@ final class KalenderService {
             eintrag.calendar = store.defaultCalendarForNewEvents
             eintrag.url = KalenderMarke.url(pferdID: pferd.id, typ: typ)
             eintrag.notes = "Hippominder Erinnerung für \(pferd.name)\nIntervall: \(pferd.holeIntervall(fuer: typ)) Tage"
-            eintrag.addAlarm(EKAlarm(relativeOffset: TimeInterval(-pferd.benachrichtigungTageVorher * 24 * 60 * 60)))
+            // Neun Uhr, nicht Mitternacht.
+            //
+            // Ein ganztaegiger Eintrag beginnt um 00:00. Ein Vorlauf von
+            // reinen Tagen landet darum auf Mitternacht - der Kalender
+            // haette Mathias nachts um null Uhr geweckt. Die neun Stunden
+            // obendrauf treffen denselben Zeitpunkt wie die App selbst,
+            // und bei Vorlauf 0 ergeben sie 9 Uhr am Termintag.
+            let vorlaufSekunden = TimeInterval(-pferd.benachrichtigungTageVorher * 24 * 60 * 60 + 9 * 60 * 60)
+            eintrag.addAlarm(EKAlarm(relativeOffset: vorlaufSekunden))
             try store.save(eintrag, span: .thisEvent, commit: false)
         }
         try store.commit()

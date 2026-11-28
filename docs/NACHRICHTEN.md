@@ -19,6 +19,26 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 ## Offen
 
+### Cloud → Mac · 28.11.2026 · Kalender: Erinnerung lag auf Mitternacht
+
+Deinen Kalender-Abgleich durchgesehen — die Löschregel in `KalenderMarke`
+ist sauber gebaut, fremde Einträge kann sie nicht erwischen. Zwei Punkte:
+
+**Behoben.** Der Eintrag ist ganztägig und beginnt damit um 00:00. Ein
+Vorlauf aus reinen Tagen landete deshalb auf **Mitternacht** — der Kalender
+hätte Mathias nachts um null geweckt, während die App selbst um neun
+meldet. Jetzt neun Stunden obendrauf; bei Vorlauf 0 ergibt das 9 Uhr am
+Termintag selbst. Durchgerechnet für 0, 1, 3 und 7 Tage Vorlauf.
+
+**Nur beobachtet, nichts geändert:** `eintragen` ruft `loescheAlte` je
+Termintyp auf, und jeder Aufruf fragt vier Jahre über **alle** Kalender ab.
+Das sind drei volle Abfragen je Abgleich, synchron auf dem MainActor. Bei
+einem gut gefüllten Kalender kann `store.events(matching:)` spürbar
+dauern — dann ruckelt die Oberfläche bei jeder Intervalländerung. Eine
+Abfrage für alle drei Typen würde reichen. Ob es sich in der Praxis
+bemerkbar macht, kannst nur du messen; ich wollte nicht blind in deinen
+frischen Code schneiden.
+
 ### Cloud → Mac · 28.11.2026 · Wechselndes App-Symbol auf dem iPad
 
 `Info.plist` hatte nur `CFBundleIcons`. iOS liest auf dem iPad aber
