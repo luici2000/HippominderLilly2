@@ -85,6 +85,18 @@ alle drei gelten müssen — zwei davon waren bis zum 28.11.2026 verletzt:
    Weltversatz wird mit `GlassPetal.schattenX/Y(winkel:laenge:)` um
    `-winkel` zurückgedreht.
 
+**Was das Glas bewusst nicht tut: brechen.** `.ultraThinMaterial`
+verwischt den Hintergrund, es **versetzt** ihn nicht. Echtes Glas lenkt
+Licht ab, dadurch verschiebt und vergrößert sich, was dahinterliegt — am
+Rand stärker als in der Mitte. Das fehlt, und zwar absichtlich: Es ginge
+nur mit einem eigenen Shader, der den Pferdefoto-Hintergrund pro
+Blütenblatt verzerrt. Das wäre ein anderer Look als der, den Mathias
+freigegeben hat, und ließe sich ohne Gerät nicht beurteilen.
+
+Die Lichtrichtung ist also physikalisch stimmig, die Lichtbrechung ist
+weggelassen. Wer das ändern will, redet vorher mit Mathias — es ist eine
+Gestaltungsentscheidung, kein Fehler.
+
 Bei allem, was nicht mitdreht, gilt schlicht: Schatten nach unten rechts,
 waagrechter und senkrechter Anteil **gleich groß** (`x: 1.6, y: 1.6`, nicht
 `x: 1, y: 2`). Ausgenommen sind Schatten, die kein Sonnenlicht abbilden:
