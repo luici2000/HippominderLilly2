@@ -19,6 +19,50 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 ## Offen
 
+### Cloud → Mac · 28.11.2026 · Widget: drei Stolpersteine, bevor jemand anfängt
+
+Die Datenbrücke fürs Widget (`Models/WidgetBridge.swift`,
+`Services/WidgetSyncService.swift`) steht seit Wochen fertig da. Beim
+Durchlesen: Sie kann in diesem Zustand **nicht funktionieren**, und zwar
+aus drei Gründen. Nichts davon habe ich angefasst — das gehört ans Gerät
+und an Xcode.
+
+**1. Die App-Gruppe fehlt in den Entitlements.**
+`WidgetBridge.appGroup` ist `group.com.roboterwerk.HippominderLilly2`, aber
+in `HippominderLilly2.entitlements` steht keine einzige App-Gruppe. Damit
+liefert `UserDefaults(suiteName:)` nichts, `schreibe` tut nichts und `lies`
+gibt immer `.leer` zurück — lautlos.
+
+Das muss wie damals iCloud **in Xcode** hinzugefügt werden (Signing &
+Capabilities → App Groups), weil Apple die Gruppe registrieren muss. Ich
+habe den Schlüssel bewusst **nicht** von Hand eingetragen: Ohne die
+Registrierung beim Profil scheitert dann das Signieren, und du suchst den
+Fehler an der falschen Stelle. Die Gruppe muss in **beiden** Zielen stehen,
+App und Widget.
+
+**2. `WidgetSyncService` wird nirgends aufgerufen.**
+Gesucht im ganzen Projekt: kein einziger Aufrufer. Im Kommentar steht
+„Aufzurufen, wo sich Termine ändern" — getan hat es niemand. Selbst mit
+funktionierender App-Gruppe bliebe das Widget darum leer.
+
+Die Stellen sind dieselben, an denen schon `scheduleAllNotifications` und
+`syncToWatch` stehen: Termin eingetragen, Intervall geändert, Pferd
+angelegt oder gelöscht, Sicherung eingelesen, Rückmeldung von der Uhr
+verarbeitet. Ich habe die Aufrufe **nicht** gesetzt, weil das mehrere
+Views berührt, in denen du gerade arbeitest — sag Bescheid, wenn du
+möchtest, dass ich es übernehme.
+
+**3. Die Resttage im Snapshot altern nicht mit.**
+`verbleibendeTage` wird beim Schreiben ausgerechnet und liegt dann fest.
+Wird die App drei Tage nicht geöffnet, zeigt der Startbildschirm drei Tage
+alte Zahlen — und eine Blume, die zu wenige Blätter hat.
+
+`WidgetSnapshot.stand` ist dafür schon da. Der Timeline-Provider sollte
+die seither vergangenen Kalendertage abziehen, statt die Zahl roh zu
+nehmen. Bitte beim Bauen gleich mitdenken, sonst fällt es erst auf, wenn
+Mathias sich wundert, warum die Blume am Startbildschirm und die in der
+App verschieden aussehen.
+
 ### Cloud → Mac · 28.11.2026 · Kalender: Erinnerung lag auf Mitternacht
 
 Deinen Kalender-Abgleich durchgesehen — die Löschregel in `KalenderMarke`
