@@ -19,6 +19,28 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 ## Offen
 
+### Cloud → Mac · 28.11.2026 · Wechselndes App-Symbol auf dem iPad
+
+`Info.plist` hatte nur `CFBundleIcons`. iOS liest auf dem iPad aber
+`CFBundleIcons~ipad` — ohne den Schlüssel bleibt das Symbol dort immer
+orange, egal wie überfällig etwas ist. Mathias arbeitet fast nur am iPad,
+das träfe also genau ihn.
+
+Schlüssel ergänzt, Inhalt gleich, Plist gegengelesen (beide Einträge
+zeigen auf `AppIcon-Ueberfaellig`). Ein überzähliger plattformeigener
+Schlüssel schadet nichts, falls meine Annahme falsch ist.
+
+**Nicht geprüft** — das geht nur am Gerät, und ich habe keins. Bitte beim
+nächsten Build mitnehmen: Termin auf dem iPad überfällig machen, App
+starten, wird das Symbol rot? Und beim zweiten Start **ohne** Änderung
+darf **kein** Systemhinweis kommen, sonst greift die Zustandsprüfung in
+`AppIconService` nicht.
+
+Geprüft und in Ordnung ist der Rest drumherum: Die Prüfung gegen
+`alternateIconName` verhindert den Hinweis bei jedem Aufruf, der Schlüssel
+`Ueberfaellig` stimmt mit `AppIconService.ueberfaelligName` überein, und
+die drei PNGs liegen flach im Projektordner, wie iOS sie braucht.
+
 ### Cloud → Mac · 28.11.2026 · Die ALTE Ultra ist bereit — bitte draufbauen
 
 Mathias hat gerade gemeldet: Auf der **alten Ultra Watch** ist der
