@@ -69,6 +69,28 @@ Den zweiten Ausreißer (große Hardware-Taste, Verhältnis 0,84) habe ich
 gelassen: Eine ins Gehäuse gesetzte Taste darf einen härteren Schatten
 haben, das ist eine Gestaltungsfrage und deine Entscheidung.
 
+**Gemessen, nicht nur gerechnet.** Die Korrektur wurde inzwischen an
+echten Bildpunkten nachgewiesen: ein einzelnes Blatt je Winkel, gerendert
+von einer Browser-Engine mit echtem Schlagschatten, auf gleichmäßigem
+Grund ohne Nachbarn. Gemessen wurde der Helligkeitsschwerpunkt aller
+dunklen Punkte, die nicht zur Kapsel gehören — also der Schatten selbst,
+ohne Annahme über seine Lage.
+
+| | Schattenrichtung | Abweichung von 45° |
+|---|---|---|
+| vorher | 27°–353° | Mittel 96°, schlimmstes 167° |
+| nachher | 30°–55° | Mittel 8°, schlimmstes 15° |
+
+Blatt 6 (180°) warf vorher bei 264°, also nach oben links — fast genau
+entgegengesetzt, wie die Rechnung vorhergesagt hatte. Die verbleibenden
+rund 8° sind Geometrie, kein Fehler: Eine lange Kapsel wirft einen
+länglichen Schatten, dessen Schwerpunkt entlang der Kapselachse gezogen
+wird.
+
+Was damit **nicht** belegt ist: wie SwiftUI es zeichnet. Ein Browser ist
+nicht Core Animation, und `.ultraThinMaterial` hat kein genaues Gegenstück.
+Die Richtung stimmt nachweislich; der Eindruck gehört aufs Gerät.
+
 **Die Physik ist jetzt nachprüfbar, nicht behauptet.**
 `HippominderLilly2Tests/LichtTests.swift` dreht für alle zwölf Blätter den
 eingesetzten Versatz vorwärts — so wie es der Blumenkranz tut — und prüft,
