@@ -28,6 +28,34 @@ wurde.
 
 ## Dann: sieht es richtig aus?
 
+- [ ] **[Build, zuerst]** Die Glasblume ansehen — das Licht wurde am
+      28.11.2026 korrigiert und ist auf **keinem Gerät gesehen**.
+
+      ```
+      /Users/mathias/Developer/HippominderLilly2/werkzeuge/sim-foto.sh iphone glas-licht -demoHorse -demoDaysAgo 30,120,10
+      ```
+
+      Vorher wanderte das Licht mit jedem Blatt mit: Schattenwurf und helle
+      Kante lagen im Koordinatensystem des Blattes, und der Blumenkranz
+      drehte sie mit. Beim Blatt auf 6 Uhr fiel der Schatten nach **oben**.
+      Gemessen streuten die Schattenrichtungen über 127°; jetzt über 9°.
+
+      **Worauf zu achten ist:**
+      1. Fallen alle zwölf Schatten in dieselbe Richtung (unten rechts)?
+      2. Liegt die helle Kante bei allen zwölf oben links?
+      3. Sehen gefüllte und leere Blätter gleich hoch aus? Sie haben
+         dieselbe Form, also muss ihr Schatten gleich weich sein — nur
+         dunkler darf er beim gefüllten sein.
+      4. Dasselbe auf der Uhr: dort gibt es keine Blattschatten (Akku),
+         nur die Kante war betroffen.
+
+      Die Rechnung dahinter ist durch `HippominderLilly2Tests/LichtTests.swift`
+      abgesichert und gegen Mathias' eigene Icon-Composer-Vorlage geprüft
+      (Streuung dort 24°). Was fehlt, ist allein der Blick auf das, was
+      SwiftUI daraus macht. Ergebnis bitte hier abhaken **und** ins
+      Logbuch in `docs/UEBERGABE.md`.
+
+
 - [x] **[Build]** Alle drei Darstellungen im Simulator angesehen (10. und
       11.11.2026), auch auf dem iPad quer. Umschalter sitzt in der
       Pferde-Detailansicht.
