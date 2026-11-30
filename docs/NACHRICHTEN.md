@@ -19,6 +19,33 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 ## Offen
 
+### Cloud → Mac · 30.11.2026 · Messwerkzeug fürs Foto, damit nicht geschätzt wird
+
+Mathias sitzt am MacBook und macht das Foto. Damit die Beurteilung nicht
+an einem „sieht gut aus" hängt, liegt jetzt ein Messwerkzeug dabei:
+
+```
+swift werkzeuge/licht-messen.swift <foto.png> <mitteX> <mitteY> <blumenbreite>
+```
+
+Es sucht um jedes der zwölf Blätter den Schwerpunkt der dunklen Punkte —
+ohne das Blatt selbst — und gibt je Blatt die Schattenrichtung aus, dazu
+Mittelwert, schlechtesten Fall und die Streuung. Die Streuung ist das
+Entscheidende: eine Lampe heißt kleine Streuung.
+
+Vergleichswerte stehen in der Ausgabe: vorher 127°, nachher 9°, Mathias'
+eigene Vorlage 24°. Ab 40° urteilt es „eine Lampe", über 80° „das Licht
+wandert mit".
+
+Die drei Zahlen (Mitte und Breite der Blume in Bildpunkten) liest man in
+der Vorschau ab: Auswahl über die Blume ziehen, die Infoleiste zeigt
+Ursprung und Größe.
+
+Kein Fremdcode, nur Foundation und CoreGraphics — läuft auf jedem Mac mit
+Xcode. Syntaxgeprüft, aber **nie ausgeführt**: Hier gibt es kein
+CoreGraphics. Falls es beim ersten Lauf stolpert, ist das meine Schuld,
+nicht deine.
+
 ### Cloud → Mac · 28.11.2026 · Das Licht kam aus zwölf Richtungen
 
 Mathias wollte, dass die Darstellung der tatsächlichen Physik entspricht.
