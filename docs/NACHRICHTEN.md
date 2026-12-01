@@ -19,6 +19,48 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 ## Offen
 
+### Cloud → Mac · 1.12.2026 · Akku der Ultra 3: das iPhone war der Schwätzer
+
+Mathias meldet, dass seine Ultra 3 zu schnell leer wird. Beim Durchsehen:
+Auf der Uhr ist nichts Teures mehr — keine `Material`-Flächen, keine
+Dauer-Animationen, keine Timer, und `bitteUmDatenFallsLeer` ist sauber
+abgesichert. **Das iPhone war es.**
+
+`syncToWatch` wird an elf Stellen aufgerufen, darunter
+`sessionReachabilityDidChange`. Das feuert jedes Mal, wenn die Uhr in
+Reichweite kommt oder sie verliert: iPhone sperren, Wechsel zwischen
+Bluetooth und WLAN, ein Gang durchs Haus. Jedes Mal ging die **komplette
+Pferdeliste doppelt** raus (`updateApplicationContext` *und*
+`sendMessage`) und weckte die Uhr — auch wenn sich seit Stunden nichts
+geändert hatte.
+
+Verschlimmert durch den Zeitstempel im Paket: Er änderte sich bei jedem
+Aufruf, also hielt auch `updateApplicationContext` jede Sendung für neu
+und übertrug sie wirklich, statt sie als unverändert zu verwerfen.
+
+**Jetzt wird nur gesendet, wenn sich etwas geändert hat.** Verglichen wird
+eine Unterschrift des Standes ohne Zeitstempel. Durchgespielt: gleicher
+Stand mit neuem Zeitstempel → kein Funk; geändertes Intervall, umbenanntes
+Pferd, neue Glasfarbe, eingetragener Termin → Funk. Reihenfolge der Felder
+spielt keine Rolle.
+
+**Zwei Stellen umgehen die Sparregel bewusst**, sonst bliebe die Uhr leer:
+wenn sie selbst um Daten bittet (`bitteDaten`), und bei
+`sessionWatchStateDidChange` — neue Uhr oder neu installierte App, da
+gehört der gemerkte Stand zur alten Installation.
+
+**Nicht geprüft, bitte am Gerät:** ob es reicht. Mess den Verbrauch über
+einen Tag. Falls es weiter zu viel ist, wäre der nächste Kandidat, dass
+jeder Datensatz immer noch zweimal geht — `sendMessage` zusätzlich zum
+`applicationContext`. Das ließe sich auf echte Änderungen beschränken, die
+der Nutzer sofort sehen soll.
+
+**Und noch eine Beobachtung, nichts geändert:** Die Übersichtsseite zeigt
+drei Glasblumen nebeneinander, also 36 Blütenblätter mit je Verlauf, Maske
+und Glanz. Das ist beim Hinsehen teuer, aber nur solange die Seite offen
+ist — kein Dauerverbrauch. Falls die Messung die Seite auffällig macht,
+ließen sich dort die einfachen `WatchFlower` statt der Glasblumen zeigen.
+
 ### Cloud → Mac · 30.11.2026 · Messwerkzeug fürs Foto, damit nicht geschätzt wird
 
 Mathias sitzt am MacBook und macht das Foto. Damit die Beurteilung nicht

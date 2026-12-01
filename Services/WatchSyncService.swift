@@ -31,9 +31,29 @@ class WatchSyncService: NSObject, ObservableObject {
         WCSession.default.activate()
     }
 
+    /// Unterschrift des zuletzt gesendeten Standes - ohne Zeitstempel
+    private var zuletztGesendet: String?
+
     func syncToWatch() {
         guard WCSession.default.activationState == .activated else { return }
         guard let payload = aktuellerDatensatz() else { return }
+
+        // Nur senden, wenn sich wirklich etwas geaendert hat.
+        //
+        // Elf Stellen rufen syncToWatch auf, darunter
+        // sessionReachabilityDidChange - und das feuert jedes Mal, wenn die
+        // Uhr in Reichweite kommt oder sie verliert: beim Sperren des
+        // iPhones, beim Wechsel zwischen Bluetooth und WLAN, beim Gang
+        // durchs Haus. Dutzende Male am Tag ging so derselbe unveraenderte
+        // Datensatz raus und weckte die Uhr. Mathias meldete am 1.12.2026,
+        // dass seine Ultra 3 zu schnell leer wird.
+        //
+        // Der Zeitstempel im Paket machte es schlimmer: Er aenderte sich bei
+        // jedem Aufruf, also hielt auch updateApplicationContext jede
+        // Sendung fuer neu und uebertrug sie wirklich.
+        let unterschrift = Self.unterschrift(von: payload)
+        guard unterschrift != zuletztGesendet else { return }
+        zuletztGesendet = unterschrift
 
         // applicationContext for guaranteed delivery
         try? WCSession.default.updateApplicationContext(payload)
@@ -42,6 +62,28 @@ class WatchSyncService: NSObject, ObservableObject {
         if WCSession.default.isReachable {
             WCSession.default.sendMessage(payload, replyHandler: nil)
         }
+    }
+
+    /// Erzwingt die naechste Sendung, auch wenn sich nichts geaendert hat.
+    /// Noetig, wenn die Uhr ihren Stand verloren haben koennte - neue Uhr,
+    /// neu installierte App, oder sie fragt von sich aus nach.
+    private func sendeStandNeu() {
+        zuletztGesendet = nil
+        syncToWatch()
+    }
+
+    /// Alles ausser dem Zeitstempel, in fester Reihenfolge. Zwei gleiche
+    /// Staende ergeben dieselbe Zeichenkette.
+    private static func unterschrift(von payload: [String: Any]) -> String {
+        var ohneZeit = payload
+        ohneZeit.removeValue(forKey: "timestamp")
+        guard let daten = try? JSONSerialization.data(
+            withJSONObject: ohneZeit, options: [.sortedKeys]
+        ) else {
+            // Nicht serialisierbar: dann lieber senden als verschlucken
+            return UUID().uuidString
+        }
+        return String(decoding: daten, as: UTF8.self)
     }
 
     /// Alle Pferde samt Glasfarbe und Darstellung, so wie die Uhr sie
@@ -143,7 +185,9 @@ extension WatchSyncService: WCSessionDelegate {
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
         Task { @MainActor in
             if message[Self.actionKey] as? String == Self.actionBitteDaten {
-                self.syncToWatch()
+                // Die Uhr fragt, weil ihr Speicher leer ist. Hier darf die
+                // Sparregel nicht greifen, sonst bekaeme sie nichts.
+                self.sendeStandNeu()
             } else {
                 self.verarbeiteUhrMeldung(message)
             }
@@ -170,7 +214,9 @@ extension WatchSyncService: WCSessionDelegate {
     nonisolated func sessionWatchStateDidChange(_ session: WCSession) {
         if session.isPaired && session.isWatchAppInstalled {
             Task { @MainActor in
-                self.syncToWatch()
+                // Andere Uhr oder neu installierte App: der gemerkte Stand
+                // gehoert zur alten Installation und zaehlt nicht mehr
+                self.sendeStandNeu()
             }
         }
     }
