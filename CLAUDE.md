@@ -59,9 +59,20 @@ darum in `Models/LCDRose.swift`.
 - **Classic** — `FlowerTimerViewLCD.swift`. Das graugrüne Gerätedisplay.
   Unbeleuchtete Segmente sind **feine Konturen**, keine grauen Flächen —
   das macht den LCD-Charakter. Grundton olivgrau (#959585), gemessen.
-  Die Rosen richten sich nach der Displaybreite (`LCDPanelMasse`, etwa ein
-  Viertel der Breite wie am Gerätefoto) — fest 86 pt standen auf iPad und
-  Mac verloren in der Fläche. Symbol und Restzeit stehen unter der Rose.
+  Symbol und Restzeit stehen unter der Rose.
+
+  Die Rosen richten sich nach der Displaybreite (`LCDPanelMasse`) und
+  **füllen sie fast aus**: Breite / 3,22, der Spalt zwischen zwei Rosen ist
+  knapp ein Fünfzehntel einer Rose. Dieser Punkt ging zweimal verloren.
+  Erst standen feste 86 pt auf iPad und Mac verloren in der Fläche; dann
+  holte die Deckelung bei 124 pt denselben Fehler zurück, weil die Rosen ab
+  etwa 470 pt Breite nicht mehr mitwuchsen. Weil alle Schriftgrößen Anteile
+  der Rosengröße sind, war damit auch **das ganze Display schlecht lesbar**
+  (Mathias, 3.12.2026). `testRosenFuellenDasDisplay` hält das jetzt fest.
+
+  Am Gerätefoto ist eine Rose nur rund ein **Fünftel** der Displaybreite,
+  mit viel Leerraum rechts unter dem Logo. Davon weichen wir bewusst ab:
+  das Gerät stand vor einem, die App liegt am anderen Ende des Zimmers.
 - **Blume** — `FlowerTimerView.swift`. Mathias' vorgerenderte
   Icon-Composer-PNGs mit den drei Farbschemata.
 

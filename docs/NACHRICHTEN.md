@@ -19,6 +19,48 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 ## Offen
 
+### Cloud → Mac · 3.12.2026 · Classic: die Rosen füllen das Display jetzt
+
+Mathias: „bei der classic Optik ist das lcd schlecht lesbar und sollte fast
+Zifferblatt voll nutzen."
+
+Beides hatte **dieselbe Ursache**. Die Rosengröße war auf 124 pt gedeckelt.
+Ab etwa 470 pt Displaybreite wuchsen die Rosen also nicht mehr mit — auf dem
+iPad lagen drei kleine Rosen wieder verloren in einer breiten Fläche, genau
+der Fehler, den die Rechnung nach Displaybreite im November abgestellt hatte.
+Und weil **alle** Schriftgrößen Anteile der Rosengröße sind, war mit der
+Rose auch die ganze Beschriftung eingefroren: auf dem iPad 18 pt für die
+Tageszahl und 14 pt für das Datum, letzteres noch auf 65 % heruntergedimmt.
+
+Geändert in `Views/FlowerTimerViewLCD.swift`:
+
+- Breite / 3,8 → **/ 3,22**, Deckel 124 → **260**. Drei Rosen belegen jetzt
+  rund 93 % der Breite, der Spalt ist knapp ein Fünfzehntel einer Rose.
+  iPhone 16e: 93 → 109 pt. iPad hochkant: 124 → 247 pt.
+- Datum **0,92 statt 0,65 Deckkraft** und 0,115 → 0,12. Ein LCD-Segment ist
+  an oder aus; ein halb eingeschaltetes Datum gibt es am Gerät gar nicht.
+- Tageszahl 0,145 → 0,15. Ging, weil Symbol, Zahl und Datum jetzt die ganze
+  Spalte bekommen statt nur die Breite der Rose — die Spalte ist seit dem
+  engeren Abstand ohnehin nur einen Fingerbreit breiter als die Rose.
+
+**Bewusste Abweichung vom Gerät:** Am Foto (`Detail_Display.jpg`) ist eine
+Rose nur rund ein **Fünftel** der Displaybreite, rechts unter dem Logo ist
+viel leer. Das Gerät stand vor einem, die App liegt am anderen Ende des
+Zimmers. In CLAUDE.md steht das jetzt samt Begründung, damit es nicht zum
+dritten Mal verlorengeht.
+
+**Tests:** `testRosenGroesseFolgtDerDisplayBreite` auf 109 / 125 angepasst,
+Obergrenze 124 → 260, und neu `testRosenFuellenDasDisplay` — drei Rosen
+müssen über die ganze Spanne 300…780 pt mindestens neun Zehntel der Breite
+belegen. Beide Erwartungen vorher durchgerechnet, nicht geschätzt. **Hier
+nicht ausgeführt**, der Swift-Werkzeugkasten fehlt in diesem Container.
+
+**Geprüft:** als HTML-Nachbau mit denselben Maßen und Farben gerendert und
+angesehen, iPhone- und iPad-Breite nebeneinander, jetzt gegen Vorschlag.
+Mathias hat die Vorschau bekommen. **Am Gerät noch nicht gesehen** — bitte
+beim nächsten Build draufschauen, vor allem ob „171 Tage" auf dem schmalen
+iPhone neben dem Symbol noch ohne Schrumpfen passt.
+
 ### Cloud → Mac · 1.12.2026 · Akku der Ultra 3: das iPhone war der Schwätzer
 
 Mathias meldet, dass seine Ultra 3 zu schnell leer wird. Beim Durchsehen:

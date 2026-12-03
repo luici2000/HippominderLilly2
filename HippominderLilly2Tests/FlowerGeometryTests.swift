@@ -117,11 +117,24 @@ final class FlowerGeometryTests: XCTestCase {
 
     // MARK: - Classic-Display
 
-    /// Die Rosen richten sich nach der Displaybreite: etwa ein Viertel,
-    /// wie am Geraetefoto. Breiten: iPhone 16e (352), iPad und Mac (402).
+    /// Die Rosen richten sich nach der Displaybreite und fuellen sie fast
+    /// aus. Breiten: iPhone 16e (352), iPad und Mac (402).
     func testRosenGroesseFolgtDerDisplayBreite() {
-        XCTAssertEqual(LCDPanelMasse.rosenGroesse(fuerBreite: 352), 93)
-        XCTAssertEqual(LCDPanelMasse.rosenGroesse(fuerBreite: 402), 106)
+        XCTAssertEqual(LCDPanelMasse.rosenGroesse(fuerBreite: 352), 109)
+        XCTAssertEqual(LCDPanelMasse.rosenGroesse(fuerBreite: 402), 125)
+    }
+
+    /// Drei Rosen muessen mindestens neun Zehntel der Breite belegen, sonst
+    /// liegen sie wieder verloren in der Flaeche - der Fehler, den die alte
+    /// Deckelung bei 124 pt ab etwa 470 pt Breite zurueckbrachte.
+    func testRosenFuellenDasDisplay() {
+        for breite in stride(from: CGFloat(300), through: 780, by: 7.5) {
+            let belegt = LCDPanelMasse.rosenGroesse(fuerBreite: breite) * 3
+            XCTAssertGreaterThanOrEqual(
+                belegt, breite * 0.9,
+                "Bei \(breite) pt Breite belegen die Rosen nur \(belegt) pt"
+            )
+        }
     }
 
     /// Ganze Punkte, sonst driftet der Blattkranz; und Grenzen nach unten
@@ -131,7 +144,7 @@ final class FlowerGeometryTests: XCTestCase {
             let groesse = LCDPanelMasse.rosenGroesse(fuerBreite: breite)
             XCTAssertEqual(groesse, groesse.rounded())
             XCTAssertGreaterThanOrEqual(groesse, 64)
-            XCTAssertLessThanOrEqual(groesse, 124)
+            XCTAssertLessThanOrEqual(groesse, 260)
             // Drei Rosen muessen nebeneinander in die Breite passen
             XCTAssertLessThanOrEqual(groesse * 3, breite)
         }

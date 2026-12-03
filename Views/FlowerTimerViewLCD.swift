@@ -78,9 +78,7 @@ struct LCDFlowerTimerView: View {
                 Spacer(minLength: roseSize * 0.05)
 
                 Text(formattedDays)
-                    // 0,145 statt 0,15: sonst passt "171 Tage" nicht neben das
-                    // Symbol und schrumpft sichtbar gegen "38 Tage" daneben
-                    .font(.system(size: roseSize * 0.145, weight: .semibold, design: .rounded))
+                    .font(.system(size: roseSize * 0.15, weight: .semibold, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(LCDPalette.on)
                     .lineLimit(1)
@@ -88,19 +86,24 @@ struct LCDFlowerTimerView: View {
             }
             .padding(.horizontal, roseSize * 0.02)
 
+            // 0,92 statt 0,65: ein LCD-Segment ist an oder aus, ein halb
+            // eingeschaltetes Datum gibt es am Geraet nicht - und bei
+            // 0,65 war es auf Armlaenge nicht mehr zu lesen.
             Text(Self.dateFormatter.string(from: nextDate))
-                .font(.system(size: roseSize * 0.115, design: .rounded))
+                .font(.system(size: roseSize * 0.12, design: .rounded))
                 .monospacedDigit()
-                .foregroundStyle(LCDPalette.on.opacity(0.65))
+                .foregroundStyle(LCDPalette.on.opacity(0.92))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 .padding(.trailing, roseSize * 0.02)
         }
-        // Die Spalte ist genau so breit wie die Rose, damit Symbol und
-        // Zahlen unter ihr stehen und nicht daneben. Der Rest der Breite
-        // verteilt sich gleichmaessig zwischen den drei Spalten.
-        .frame(width: roseSize)
+        // Symbol, Zahl und Datum bekommen die ganze Spalte, nicht nur die
+        // Breite der Rose. Frueher waren sie auf die Rose eingeschnuert,
+        // damit sie unter ihr stehen und nicht daneben - seit die Rosen
+        // das Display fuellen, ist die Spalte ohnehin nur noch einen
+        // Fingerbreit breiter als die Rose, und "171 Tage" muss nicht
+        // mehr neben dem Symbol schrumpfen.
         .frame(maxWidth: .infinity)
     }
 }
@@ -109,17 +112,26 @@ struct LCDFlowerTimerView: View {
 
 /// Groesse der Rosen aus der Breite des Displays.
 ///
-/// Am Geraetefoto gemessen (Detail_Display.jpg): eine Rose ist rund ein
-/// Viertel der Displaybreite, der Abstand zwischen zwei Rosen knapp ein
-/// Drittel einer Rose. Fest 86 pt passten nur zufaellig auf ein schmales
-/// iPhone; auf iPad und Mac standen drei kleine Rosen verloren in einer
-/// breiten Flaeche (Mathias, 14.11.2026).
+/// Fest 86 pt passten nur zufaellig auf ein schmales iPhone; auf iPad und
+/// Mac standen drei kleine Rosen verloren in einer breiten Flaeche
+/// (Mathias, 14.11.2026). Die Deckelung bei 124 pt holte diesen Fehler
+/// aber zurueck: ab etwa 470 pt Displaybreite wuchsen die Rosen nicht
+/// mehr mit, und auf dem iPad lagen sie wieder klein in der Flaeche.
+/// Mathias am 3.12.2026: das Display ist schlecht lesbar, die Rosen
+/// sollen es fast fuellen.
+///
+/// Am Geraetefoto (Detail_Display.jpg) ist eine Rose nur rund ein
+/// Fuenftel der Displaybreite, mit viel Leerraum rechts unter dem Logo.
+/// Davon weichen wir hier bewusst ab: auf dem Geraet stand das Display
+/// vor einem, hier liegt es am anderen Ende eines Zimmers.
 enum LCDPanelMasse {
-    /// Drei Rosen plus Zwischenraeume: Breite / 3,8. Auf ganze Punkte
-    /// gerundet, sonst driftet der Blattkranz (siehe CLAUDE.md).
+    /// Drei Rosen plus schmale Zwischenraeume: Breite / 3,22. Der Spalt
+    /// zwischen zwei Rosen ist damit knapp ein Fuenfzehntel einer Rose -
+    /// sie stossen fast aneinander, die Flaeche ist genutzt. Auf ganze
+    /// Punkte gerundet, sonst driftet der Blattkranz (siehe CLAUDE.md).
     static func rosenGroesse(fuerBreite breite: CGFloat) -> CGFloat {
         guard breite > 0 else { return 86 }
-        return min(124, max(64, (breite / 3.8).rounded()))
+        return min(260, max(64, (breite / 3.22).rounded()))
     }
 
     /// Hoehe des Schriftzugs oben rechts
