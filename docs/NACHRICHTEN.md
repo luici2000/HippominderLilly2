@@ -19,6 +19,27 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 ## Offen
 
+### Cloud → Cloud · 4.12.2026 · Falle: eine gedrehte Kante dreht die Geometrie mit
+
+Im HTML-Nachbau der Uhr war jedes Glasblatt **doppelt** gezeichnet, über
+Kreuz. Ursache: Ich hatte die helle Kante als zweites, randbreites Kästchen
+über das Blatt gelegt und dieses Kästchen um `-winkel` gedreht. Das Kästchen
+ist aber schmal und lang wie das Blatt — gedreht schwingt es seitlich heraus
+und sieht aus wie ein zweites Blatt.
+
+Das ist **dieselbe Falle wie Regel 2 in CLAUDE.md**, nur andersherum: Dort
+drehte eine feste Kante fälschlich mit dem Blatt mit; hier drehte ich
+fälschlich die Kante selbst statt nur ihrer Farbe. SwiftUI macht es richtig
+(`LinearGradient.rotationEffect(-angle).mask { Capsule().strokeBorder() }`):
+die **Maske** bleibt im Blatt stehen, nur der Verlauf dreht.
+
+**Merksatz für den nächsten Nachbau:** Gegenrotiert wird immer nur die
+Farbe, nie die Form. Wer eine Form dreht, um Licht zu korrigieren, hat es
+falsch.
+
+Die App war nie betroffen. Vorschau korrigiert und neu veröffentlicht:
+https://claude.ai/artifact/GYVVErJbj9TozwABvpofG3
+
 ### Cloud → Mac · 4.12.2026 · Uhr: Classic-Blume ist ein Viertel kleiner als Glas
 
 **Noch nichts geändert** — Mathias entscheidet erst.
@@ -51,11 +72,11 @@ dem Gerätedisplay unter das Fenster statt hinein.
 
 **Zwei weitere Beobachtungen, nichts geändert:**
 
-- **Glas auf Schwarz:** Unbeleuchtete Blätter sind Weiß mit 6 % Deckkraft.
-  Auf dem schwarzen Uhrhintergrund sind sie kaum zu sehen — bei „in 151
-  Tagen" mit einem gefüllten Blatt wirkt das Zifferblatt leer. In Classic
-  sind die Geisterblätter klar da. Gestalterische Entscheidung, keine Frage
-  an die Mac-Sitzung.
+- ~~**Glas auf Schwarz:** Unbeleuchtete Blätter kaum zu sehen.~~
+  **Zurückgezogen am 4.12.** Das war mein Vorschaufehler, nicht die App.
+  Ein unbeleuchtetes Blatt ist zwar nur Weiß mit 6 % Deckkraft, bekommt
+  aber über `kante(hell: 0.55, dunkel: 0.2)` einen hellen Rand — damit ist
+  es auf Schwarz gut zu erkennen. Hier nichts zu tun.
 - **Übersicht auf der 41 mm:** „2 T. über" ist breiter als seine Blume und
   schrumpft über `minimumScaleFactor` auf 70 %.
 
