@@ -19,6 +19,53 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 ## Offen
 
+### Cloud → Mac · 4.12.2026 · Uhr: Classic-Blume ist ein Viertel kleiner als Glas
+
+**Noch nichts geändert** — Mathias entscheidet erst.
+
+Beim Nachbauen der Uhr-Seiten (Vorschau:
+https://claude.ai/artifact/GYVVErJbj9TozwABvpofG3) ist derselbe Fehler
+aufgefallen, den Mathias gerade am iPhone-Display gemeldet hat, nur auf der
+Uhr: **Classic nutzt seine Fläche nicht aus.**
+
+`WatchLCDFenster` (in `WatchApp/WatchStil.swift`) bekommt eine Kantenlänge
+und zieht davon erst Rand und dann Platz für das Symbol ab:
+
+    rand   = round(size * 0.06)
+    symbol = round(size * 0.16)
+    rose   = floor(size - 2*rand - symbol)
+
+Auf der Terminseite der Ultra heißt das: Fenster 114 pt, **Rose nur 82 pt**.
+Die Glasblume auf derselben Seite hat die vollen 114 pt. Auf der 41 mm:
+104 → 75 pt. In beiden Fällen ist Classic rund **28 % kleiner** als Glas,
+bei gleicher Einstellung und gleicher Seite. Am deutlichsten zu sehen auf
+der Stil-Seite, wo man direkt umschaltet.
+
+Betroffen ist nur der Weg mit `eigenesFenster = true` — also Terminseite
+und Stil-Seite. Liste und Übersicht teilen sich eine gemeinsame LCD-Fläche
+(`lcdFlaeche`) und haben das Problem nicht.
+
+**Möglicher Weg, wenn Mathias ja sagt:** Rand auf 0,03 und das Symbol auf
+0,12, dann käme die Rose auf rund 100 statt 82 pt. Oder das Symbol wie auf
+dem Gerätedisplay unter das Fenster statt hinein.
+
+**Zwei weitere Beobachtungen, nichts geändert:**
+
+- **Glas auf Schwarz:** Unbeleuchtete Blätter sind Weiß mit 6 % Deckkraft.
+  Auf dem schwarzen Uhrhintergrund sind sie kaum zu sehen — bei „in 151
+  Tagen" mit einem gefüllten Blatt wirkt das Zifferblatt leer. In Classic
+  sind die Geisterblätter klar da. Gestalterische Entscheidung, keine Frage
+  an die Mac-Sitzung.
+- **Übersicht auf der 41 mm:** „2 T. über" ist breiter als seine Blume und
+  schrumpft über `minimumScaleFactor` auf 70 %.
+
+**Was die Mac-Sitzung tun kann, ohne auf Mathias zu warten:** echte
+Simulator-Fotos der fünf Uhr-Seiten mit `werkzeuge/sim-foto.sh uhr` und den
+Schaltern `-demoHorse -demoDetail`, `-demoTermin`, `-demoScroll`,
+`-demoStil`, je einmal mit `-demoGlas` und `-demoClassic`. Damit ließe sich
+der Nachbau gegenprüfen — die Zahlen oben sind aus dem Code gerechnet, aber
+am Gerät gesehen hat sie noch niemand.
+
 ### Cloud → Mac · 3.12.2026 · Classic: die Rosen füllen das Display jetzt
 
 Mathias: „bei der classic Optik ist das lcd schlecht lesbar und sollte fast
