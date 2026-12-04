@@ -15,7 +15,8 @@
 #   <name>    Dateiname des Fotos, ohne .png
 #
 # Beispiele fuer Startschalter (siehe Quelltext, alle nur im Debug-Build):
-#   iPhone: -demoHorse -demoDaysAgo 30,120,10 -demoDetail -demoHorsePhoto
+#   iPhone: -demoHorse -demoDaysAgo 30,120,10 -demoHorsePhoto <pfad>
+#           (-demoHorse oeffnet auf dem iPhone schon die Detailseite)
 #   Uhr:    -demoHorse -demoDaysAgo 30,120,10 -demoDetail -demoTermin
 #           -demoScroll -demoGlas -demoClassic -demoStil -demoPferdFarbe
 #
@@ -69,8 +70,14 @@ fi
 
 timeout 180 xcrun simctl install "$id" "$app" || { echo "Installieren haengt oder scheitert"; exit 1; }
 timeout 30 xcrun simctl terminate "$id" "$bundle" 2>/dev/null
-timeout 60 xcrun simctl launch "$id" "$bundle" "$@" >/dev/null || { echo "Start scheitert"; exit 1; }
-perl -e 'select(undef,undef,undef,4.5)'   # Demo-Schalter springen nach ~1 s
+# Die Mitteilungsfrage laesst sich ohne Bildschirm nicht wegtippen und
+# verdeckt sonst alles (30.11.2026); `simctl privacy` darf Mitteilungen
+# nicht freischalten. Darum immer mit dem Debug-Schalter starten.
+zusatz=()
+[[ "$ziel" != uhr ]] && zusatz=(-skipNotificationPrompt)
+timeout 60 xcrun simctl launch "$id" "$bundle" "${zusatz[@]}" "$@" >/dev/null || { echo "Start scheitert"; exit 1; }
+# 4,5 s reichten am 30.11.2026 nach frischer Installation nicht: Foto war weiss
+perl -e 'select(undef,undef,undef,8)'     # Demo-Schalter springen nach ~1 s
 
 mkdir -p "$ABLAGE"
 timeout 30 xcrun simctl io "$id" screenshot "$ABLAGE/$name.png" >/dev/null 2>&1 \
