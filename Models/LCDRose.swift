@@ -41,6 +41,7 @@ struct LCDRose: View {
     private var petalLength: CGFloat { size * LCDGeometry.petalLength }
     private var radialDistance: CGFloat { size * LCDGeometry.radialDistance }
     private var dotDiameter: CGFloat { size * LCDGeometry.dotDiameter }
+    private var konturBreite: CGFloat { LCDGeometry.konturBreite(fuerRose: size) }
 
     var body: some View {
         ZStack {
@@ -73,7 +74,7 @@ struct LCDRose: View {
             Capsule()
                 .fill(LCDPalette.ghostFill)
                 .overlay {
-                    Capsule().strokeBorder(LCDPalette.ghostLine, lineWidth: 0.7)
+                    Capsule().strokeBorder(LCDPalette.ghostLine, lineWidth: konturBreite)
                 }
         }
     }

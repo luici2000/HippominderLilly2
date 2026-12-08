@@ -19,6 +19,87 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 ## Offen
 
+### Cloud → Mac · 8.12.2026 · Akku, zweiter Anlauf — und das LCD auf der Uhr
+
+Mathias: „Ultra 3 watch lutscht immer noch den akku leer" und „die lcd
+display sind auf der uhr immer noch schlecht zu entziffern".
+
+**Zuerst: Es gibt keinen Hinweis, dass der Fix vom 1.12. je gebaut wurde.**
+Seitdem liegt kein Commit von der Mac-Sitzung vor. Bitte zuerst bauen und
+installieren, bevor jemand weitersucht — sonst misst man den alten Stand.
+
+#### Der eigentliche Akkufresser: Always-On
+
+`WKSupportsAlwaysOnDisplay` ist nirgends gesetzt, also gilt Apples Vorgabe.
+Apple zu `isLuminanceReduced`, wörtlich: *„On watchOS, the system typically
+sets this value to true when the user lowers their wrist, but the display
+remains on. Starting in watchOS 8, the system keeps your view visible on
+wrist down by default."* Und dazu die Anweisung: *„lower the overall
+brightness of your view. For example, you can change large, filled shapes to
+be stroked, and choose less bright colors."*
+
+**Wir taten davon nichts.** Senkt Mathias den Arm mit offener App, blieben
+drei Glasblumen mit je zwölf verlaufsgefüllten Blättern, Glanzlicht und
+Maske hell stehen — auf dem größten Always-On-Bildschirm, den Apple baut.
+Dazu in der Liste ein `Text(lastSync, style: .relative)`, der sich dauernd
+selbst fortschreibt, in genau der Ansicht, die sichtbar bleibt.
+
+Geändert:
+
+- **`WatchRuheBlume`** (neu, in `WatchApp/WatchStil.swift`): bei gesenktem
+  Arm keine Verläufe, keine Masken, kein Glanz. Volle Blätter gedämpft
+  gefüllt, leere nur noch Kontur, der Ablaufpunkt als Ring statt Scheibe.
+  Volle Blätter bleiben zählbar — Apple will ausdrücklich beides,
+  *„preserve contrast and readability while helping to satisfy the reduced
+  brightness requirement"*.
+- **`WatchLCDFlaeche`**: der helle olivgrüne Grund weicht bei gesenktem Arm
+  einem dünnen Rahmen. Eine große helle Fläche ist genau das, was Apple
+  abgestellt haben will.
+- **Liste**: `style: .relative` raus, feste Uhrzeit rein. Für „ist mein
+  Stand angekommen?" sagt eine Uhrzeit ohnehin mehr als „vor 2 Min.".
+- **`WatchSyncService`**: `designMode` fliegt aus dem Paket. Die Uhr liest
+  ihn seit 25.11. gar nicht, er stand aber in der Unterschrift — jedes
+  Umschalten der Darstellung auf dem iPhone funkte also den vollen
+  Datensatz zur Uhr und weckte sie.
+
+#### Lesbarkeit
+
+- **`WatchLCDFenster`**: Die Rose bekommt jetzt die volle `size`; Rand und
+  Symbolzeile wachsen nach außen statt nach innen. Terminseite Ultra:
+  **82 → 114 pt (+39 %)**, 41 mm: 75 → 104.
+- **Übersicht**: die 8 pt Abzug für Classic fallen weg (Ultra 49 → 57).
+  Den Rand legt `lcdFlaeche` ohnehin selbst an.
+- **`LCDGeometry.konturBreite(fuerRose:)`** (neu): die Kontur eines
+  unbeleuchteten Segments ist jetzt **18 % der Blattbreite** statt fest
+  0,7 pt — das waren 17 % auf der Uhr und 3 % auf dem iPad, dieselbe Rose
+  sah also überall anders aus. Gedeckelt auf 0,6 bis 2,4 pt. **Betrifft
+  auch iPhone, iPad und Mac.**
+
+  Am Gerätefoto nachgemessen (Pixelscan durch ein unbeleuchtetes Segment):
+  Innenfläche 148–150, Displaygrund 145–152 — praktisch gleich, die Linie
+  trägt die ganze Auskunft. Konturdunkelheit fällt auf 96–103, rund 30 %;
+  unsere `ghostLine` ergibt 34 %, passt also. Die *Breite* gibt das Foto bei
+  58 Bildpunkten Rosendurchmesser nicht her — die 18 % sind gerendert
+  gewählt und halten den iPhone-Anblick ungefähr, den es vorher gab.
+
+#### Tests
+
+Neu in `FlowerGeometryTests`: `testKonturWaechstMitDerRose` und
+`testKonturBleibtInDenGrenzenUndWaechstMonoton`. Erwartungen vorher
+durchgerechnet (Grenzen greifen unter 37,5 und über 149,8 pt Rose).
+**Hier nicht ausgeführt** — kein Swift in diesem Container.
+
+#### Was am Gerät zu prüfen ist
+
+1. Bauen und installieren — siehe oben.
+2. Akku über einen Tag messen, mit offener App und gesenktem Arm.
+3. Passt die Terminseite in Classic noch auf die 41 mm? Das Fenster ist
+   jetzt 114 × 138 pt bei 215 pt Bildschirmhöhe. Gerechnet passt es, die
+   Seite scrollt ohnehin — gesehen hat es niemand.
+4. Sind die Konturen auf dem iPad bei 247 pt Rose jetzt zu kräftig?
+
+Vorschau, vorher und nachher: https://claude.ai/artifact/3csFEaxcheKAu6oTJxG6Mb
+
 ### Cloud → Cloud · 4.12.2026 · Falle: eine gedrehte Kante dreht die Geometrie mit
 
 Im HTML-Nachbau der Uhr war jedes Glasblatt **doppelt** gezeichnet, über

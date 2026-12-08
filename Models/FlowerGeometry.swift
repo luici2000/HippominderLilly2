@@ -59,4 +59,24 @@ enum LCDGeometry {
     static let radialDistance: CGFloat = 0.354
     /// Punkt nach Ablauf - reicht fast an die Blattwurzeln
     static let dotDiameter: CGFloat = 0.38
+
+    /// Wie breit die Kontur eines ausgeschalteten Segments gezeichnet wird.
+    ///
+    /// **Anteil der Blattbreite, kein fester Wert.** Bis zum 8.12.2026 waren
+    /// es fest 0,7 pt - also 17 % der Blattbreite auf der Uhr und 3 % auf dem
+    /// iPad. Dieselbe Rose sah damit auf jedem Geraet anders aus: auf der Uhr
+    /// ein dicker Strich um ein winziges Blatt, auf dem iPad ein Haarstrich,
+    /// den man suchen musste. Mathias, 8.12.2026: "die lcd display sind auf
+    /// der uhr immer noch schlecht zu entziffern."
+    ///
+    /// Die Kontur traegt die ganze Auskunft: Am Gerätefoto nachgemessen ist
+    /// die Innenflaeche eines unbeleuchteten Segments (148-150) so hell wie
+    /// der Displaygrund (145-152) - man sieht das Blatt nur an seiner Linie.
+    /// Deren Dunkelheit stimmt bereits (Abfall auf 96-103, rund 30 %; unsere
+    /// `ghostLine` ergibt 34 %), die Breite laesst das Foto bei 58 Bildpunkten
+    /// Rosendurchmesser nicht genau genug messen. 18 % ist gerendert gewaehlt
+    /// und haelt den iPhone-Anblick, den es vorher gab, ungefaehr.
+    static func konturBreite(fuerRose groesse: CGFloat) -> CGFloat {
+        max(0.6, min(2.4, groesse * petalWidth * 0.18))
+    }
 }

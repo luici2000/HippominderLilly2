@@ -74,7 +74,14 @@ struct WatchContentView: View {
                     Section {
                         VStack(spacing: 1) {
                             if let lastSync = syncReceiver.lastSyncDate {
-                                Text("Sync \(lastSync, style: .relative) her")
+                                // Feste Uhrzeit, kein `style: .relative`.
+                                // Ein Text im Stil `.relative` schreibt sich
+                                // dauernd selbst fort - und seit watchOS 8
+                                // bleibt diese Liste bei gesenktem Arm
+                                // sichtbar, laeuft also weiter. Fuer die
+                                // Frage "ist mein Stand angekommen?" sagt
+                                // eine Uhrzeit ohnehin mehr als "vor 2 Min.".
+                                Text("Sync \(lastSync, format: .dateTime.hour().minute())")
                             }
                             Text(Versionsinfo.zeileKurz)
                             Text("Lange drücken: Stil")
@@ -362,8 +369,13 @@ struct WatchUebersichtView: View {
                                 isExpired: tage <= 0,
                                 symbol: eventType.symbol,
                                 tint: stil.farbe(fuer: horse.id),
-                                size: stil.darstellung == .classic
-                                    ? WatchMass.uebersichtBlume - 8 : WatchMass.uebersichtBlume,
+                                // Classic bekommt dieselbe Groesse wie Glas.
+                                // Vorher zogen wir hier 8 pt ab, damit das
+                                // gemeinsame Display Rand behaelt - den Rand
+                                // legt aber `lcdFlaeche` schon selbst an, und
+                                // die Rose wurde dadurch nur kleiner und
+                                // schlechter lesbar (Mathias, 8.12.2026).
+                                size: WatchMass.uebersichtBlume,
                                 eigenesFenster: false
                             )
                             // Classic ist einfarbig wie das Geraet; die farbige

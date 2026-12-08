@@ -124,6 +124,36 @@ final class FlowerGeometryTests: XCTestCase {
         XCTAssertEqual(LCDPanelMasse.rosenGroesse(fuerBreite: 402), 125)
     }
 
+    /// Die Kontur eines ausgeschalteten Segments ist ein Anteil der
+    /// Blattbreite, kein fester Wert - sonst sieht dieselbe Rose auf Uhr und
+    /// iPad verschieden aus. Erwartungen vorher durchgerechnet (CLAUDE.md).
+    func testKonturWaechstMitDerRose() {
+        // In der Mitte: genau 18 % der Blattbreite
+        for groesse in [CGFloat(47), 57, 86, 109, 114] {
+            let anteil = LCDGeometry.konturBreite(fuerRose: groesse)
+                / (groesse * LCDGeometry.petalWidth)
+            XCTAssertEqual(anteil, 0.18, accuracy: 0.001,
+                           "Rose \(groesse) pt sollte 18 % Kontur haben")
+        }
+        // Gedeckelt: unten bis 37,5 pt Rose, oben ab 149,8 pt
+        XCTAssertEqual(LCDGeometry.konturBreite(fuerRose: 30), 0.6, accuracy: 0.0001)
+        XCTAssertEqual(LCDGeometry.konturBreite(fuerRose: 247), 2.4, accuracy: 0.0001)
+    }
+
+    /// Nie unsichtbar, nie klobig, und nie kleiner werdend, wenn die Rose
+    /// waechst - ueber alle Groessen, die in der App vorkommen.
+    func testKonturBleibtInDenGrenzenUndWaechstMonoton() {
+        var vorher: CGFloat = 0
+        for schritt in stride(from: CGFloat(10), through: 400, by: 0.5) {
+            let breite = LCDGeometry.konturBreite(fuerRose: schritt)
+            XCTAssertGreaterThanOrEqual(breite, 0.6)
+            XCTAssertLessThanOrEqual(breite, 2.4)
+            XCTAssertGreaterThanOrEqual(breite, vorher,
+                                        "Kontur schrumpfte bei Rose \(schritt) pt")
+            vorher = breite
+        }
+    }
+
     /// Drei Rosen muessen mindestens neun Zehntel der Breite belegen, sonst
     /// liegen sie wieder verloren in der Flaeche - der Fehler, den die alte
     /// Deckelung bei 124 pt ab etwa 470 pt Breite zurueckbrachte.

@@ -109,8 +109,21 @@ struct WatchStilBlume: View {
     /// gehoeren auf *ein* Display wie am Geraet, nicht in Einzelkaesten.
     var eigenesFenster = true
     @ObservedObject private var stil = WatchStil.shared
+    /// Gesenkter Arm, Anzeige bleibt an (Always-On)
+    @Environment(\.isLuminanceReduced) private var gedimmt
 
     var body: some View {
+        if gedimmt {
+            WatchRuheBlume(filledPetals: filledPetals, isExpired: isExpired,
+                           symbol: mitSymbol ? symbol : nil, tint: tint, size: size,
+                           classic: stil.darstellung == .classic)
+        } else {
+            hell
+        }
+    }
+
+    @ViewBuilder
+    private var hell: some View {
         switch stil.darstellung {
         case .glas:
             if mitSymbol {
@@ -128,6 +141,83 @@ struct WatchStilBlume: View {
                 WatchLCDRoseMitSymbol(filledPetals: filledPetals, isExpired: isExpired,
                                       symbol: mitSymbol ? symbol : nil, size: size)
             }
+        }
+    }
+}
+
+// MARK: - Die Blume bei gesenktem Arm
+
+/// Was die Uhr zeigt, wenn der Arm unten ist und die Anzeige trotzdem
+/// anbleibt (Always-On).
+///
+/// Warum es das geben muss: Seit watchOS 8 bleibt die eigene Ansicht bei
+/// gesenktem Arm **sichtbar** - Apple schreibt dazu, das System setze
+/// `isLuminanceReduced` auf wahr, "but the display remains on", und
+/// "the system keeps your view visible on wrist down by default".
+/// Dazu die Anweisung, was dann zu tun ist: "lower the overall brightness
+/// of your view. For example, you can change large, filled shapes to be
+/// stroked, and choose less bright colors."
+///
+/// Bis zum 8.12.2026 taten wir davon nichts. Auf der Ultra blieben also
+/// drei Glasblumen mit je zwoelf verlaufsgefuellten Blaettern, Glanzlicht
+/// und Maske stundenlang hell stehen, wenn Mathias die App offen liess und
+/// den Arm senkte. Er meldete, seine Ultra 3 sei zu schnell leer.
+///
+/// Hier also: keine Verlaeufe, keine Masken, kein Glanz. Volle Blaetter
+/// bleiben gefuellt, aber gedaempft - sonst waere nicht mehr abzulesen,
+/// wie weit das Intervall ist, und Apple will ausdruecklich beides:
+/// "preserve contrast and readability while helping to satisfy the
+/// reduced brightness requirement". Leere Blaetter sind nur noch Kontur.
+struct WatchRuheBlume: View {
+    let filledPetals: Int
+    let isExpired: Bool
+    let symbol: String?
+    let tint: Color
+    let size: CGFloat
+    let classic: Bool
+
+    /// Classic ist im Ruhezustand dasselbe Zifferblatt, nur ohne den hellen
+    /// Grund - eine grosse helle Flaeche ist genau das, was Apple abgestellt
+    /// haben will.
+    private var farbe: Color { classic ? .white : (isExpired ? .red : tint) }
+
+    private var strich: CGFloat { max(0.5, min(1.5, size / 110)) }
+
+    var body: some View {
+        VStack(spacing: 1) {
+            ZStack {
+                ForEach(0..<FlowerGeometry.petalCount, id: \.self) { index in
+                    blatt(an: index < filledPetals)
+                        .frame(width: max(1.8, size * LCDGeometry.petalWidth),
+                               height: size * LCDGeometry.petalLength)
+                        .offset(y: -size * LCDGeometry.radialDistance)
+                        .rotationEffect(.degrees(FlowerGeometry.angle(for: index)))
+                }
+                if isExpired {
+                    Circle()
+                        .strokeBorder(farbe.opacity(0.75), lineWidth: strich)
+                        .frame(width: size * LCDGeometry.dotDiameter,
+                               height: size * LCDGeometry.dotDiameter)
+                }
+            }
+            .frame(width: size, height: size)
+
+            if let symbol {
+                Image(symbol)
+                    .resizable()
+                    .scaledToFit()
+                    .foregroundStyle(farbe.opacity(0.6))
+                    .frame(height: (size * 0.17).rounded())
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func blatt(an: Bool) -> some View {
+        if an {
+            Capsule().fill(farbe.opacity(0.55))
+        } else {
+            Capsule().strokeBorder(farbe.opacity(0.28), lineWidth: strich)
         }
     }
 }
@@ -159,16 +249,27 @@ struct WatchLCDRoseMitSymbol: View {
 /// Rosen - ein Display, nicht drei.
 struct WatchLCDFlaeche: ViewModifier {
     let aktiv: Bool
+    /// Gesenkter Arm: der helle Grund verschwindet, nur der Rahmen bleibt.
+    /// Eine grosse, hell gefuellte Flaeche ist genau das, was Apple fuer
+    /// Always-On abgestellt haben will ("change large, filled shapes to be
+    /// stroked, and choose less bright colors").
+    @Environment(\.isLuminanceReduced) private var gedimmt
+
     func body(content: Content) -> some View {
         if aktiv {
             content
                 .padding(.vertical, 5)
                 .padding(.horizontal, 4)
-                .background(
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .fill(LinearGradient(colors: [LCDPalette.base, LCDPalette.baseEdge],
-                                             startPoint: .topLeading, endPoint: .bottomTrailing))
-                )
+                .background {
+                    if gedimmt {
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .strokeBorder(Color.white.opacity(0.22), lineWidth: 1)
+                    } else {
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .fill(LinearGradient(colors: [LCDPalette.base, LCDPalette.baseEdge],
+                                                 startPoint: .topLeading, endPoint: .bottomTrailing))
+                    }
+                }
         } else {
             content
         }
@@ -181,6 +282,21 @@ extension View {
 }
 
 /// Ein Stueck Geraetedisplay: olivgrauer Grund, darauf die Rose.
+///
+/// **Die Rose bekommt die volle `size`, nicht den Rest.** Bis zum 8.12.2026
+/// zog dieses Fenster erst den Rand und dann die Symbolzeile von `size` ab
+/// und gab der Rose, was uebrig blieb: auf der Terminseite der Ultra 82 pt
+/// statt 114. Die Glasblume daneben bekam bei genau demselben Aufruf die
+/// vollen 114 - Classic war also rund ein Viertel kleiner, auf derselben
+/// Seite, bei derselben Einstellung. Mathias: "die lcd display sind auf der
+/// uhr immer noch schlecht zu entziffern."
+///
+/// Jetzt waechst stattdessen das Fenster: `size` ist die Rose, Rand und
+/// Symbolzeile kommen aussen dazu. Das Fenster wird damit etwas groesser
+/// als die Glasblume - es ist ja auch ein Stueck Geraet und nicht nur eine
+/// Blume. Platz dafuer ist auf allen Seiten, die es benutzen (Terminseite
+/// und Stil-Seite); Liste und Uebersicht teilen sich ohnehin eine
+/// gemeinsame Flaeche und gehen hier nicht durch.
 struct WatchLCDFenster: View {
     let filledPetals: Int
     let isExpired: Bool
@@ -188,11 +304,10 @@ struct WatchLCDFenster: View {
     let size: CGFloat
 
     var body: some View {
-        let rand = (size * 0.06).rounded()
+        let rand = max(2, (size * 0.05).rounded())
         let symbolHoehe = symbol == nil ? 0 : (size * 0.16).rounded()
-        let rose = (size - 2 * rand - symbolHoehe).rounded(.down)
         VStack(spacing: 0) {
-            LCDRose(filledPetals: filledPetals, isExpired: isExpired, size: rose)
+            LCDRose(filledPetals: filledPetals, isExpired: isExpired, size: size)
             if let symbol {
                 Image(symbol)
                     .resizable()
@@ -201,7 +316,8 @@ struct WatchLCDFenster: View {
                     .frame(height: symbolHoehe)
             }
         }
-        .frame(width: size, height: size)
+        .frame(width: size, height: size + symbolHoehe)
+        .padding(rand)
         .background(
             RoundedRectangle(cornerRadius: (size * 0.14).rounded(), style: .continuous)
                 .fill(LinearGradient(colors: [LCDPalette.base, LCDPalette.baseEdge],

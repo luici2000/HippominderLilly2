@@ -118,10 +118,14 @@ class WatchSyncService: NSObject, ObservableObject {
         // Glasfarbe und Darstellung mitschicken, damit die Uhr dieselbe
         // Glasblume zeigt wie das iPhone
         let settings = GlobalSettings.shared
+        // Kein "designMode" mehr: Die Uhr stellt ihre Darstellung seit
+        // 25.11.2026 selbst ein und wirft den Wert weg. Mitgeschickt stand er
+        // aber in der Unterschrift - jedes Umschalten zwischen Glas, Classic
+        // und Blume auf dem iPhone funkte also den vollen Datensatz zur Uhr
+        // und weckte sie, fuer etwas, das sie gar nicht liest.
         let payload: [String: Any] = [
             "horses": horseData,
             "glassTint": [settings.glassTintRed, settings.glassTintGreen, settings.glassTintBlue],
-            "designMode": settings.designModeRaw,
             "timestamp": Date().timeIntervalSince1970
         ]
         return payload
