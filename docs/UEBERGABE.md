@@ -66,7 +66,7 @@ Neueste zuerst. Format: Datum, welche Sitzung, was getan, was offen.
 `docs/RELEASE-Neujahr.md`: Datenschutz-Manifeste, Store-Texte in fünf
 Sprachen, ehrliche Kaufseite. Nicht gebaut.
 
-**Dazu, nur auf `claude/beautiful-ride-8on9cj`:** Logbuch je Pferd
+**Dazu:** Logbuch je Pferd
 (`Services/Logbuch.swift`, `Views/LogbuchView.swift`). Eigener Datensatz
 `LogbuchEintrag` im Speicher, also neues iCloud-Schema. Geschrieben wird
 für alle, angezeigt nur in Pro.

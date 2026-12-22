@@ -7,11 +7,15 @@ Cloud, dort nicht gebaut.
 
 | Wann | Was | Wer |
 |---|---|---|
-| 23.–26.12. | Bauen, `⌘U`, auf iPhone, iPad und Uhr ansehen | Mac |
-| bis 27.12. | Entscheiden: Logbuch hinein oder in 3.3 | Mathias |
-| 27.12. | iCloud-Schema auf Production, Bildschirmfotos | Mac |
-| 28.12. | Hochladen, einreichen, Freigabe **von Hand** wählen | Mac, Mathias |
+| 23.–24.12. | Bauen, `⌘U`, Logbuch mit Bina prüfen, iPhone, iPad, Uhr ansehen | Mac |
+| 25.12. | iCloud-Schema auf Production, Bildschirmfotos, hochladen | Mac |
+| **26.12.** | **Einreichen**, Freigabe **von Hand** wählen | Mac, nach Mathias' Ja |
+| 27.–31.12. | Puffer: bei Ablehnung nachbessern und neu einreichen | alle |
 | 1.1. | „Diese Version freigeben" drücken | Mathias |
+
+Mathias, 22.12.: lieber früher einreichen, falls etwas ist. Das Logbuch ist
+dabei. Hakt es am 24.12. noch, geht das Release ohne Logbuch raus: Stand
+`81fb3da`, und die [LOGBUCH]-Zeilen in den Store-Texten weglassen.
 
 Apple nennt als Richtwert: mindestens 50 % der Einreichungen in unter 24
 Stunden, 90 % in unter 48. Eine Ankündigung zu den Feiertagen 2026 stand

@@ -23,10 +23,11 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 Mathias möchte zu Neujahr veröffentlichen. Plan und Hürden stehen in
 `docs/RELEASE-Neujahr.md`; bitte dort abhaken. Zuerst bauen (Nachricht
-darunter), **nichts einreichen ohne Mathias' Ja**. Das Logbuch je Pferd
-liegt getrennt auf `claude/beautiful-ride-8on9cj`, damit dieser Branch
-auch ohne es veröffentlicht werden kann. Es ändert den Speicher, also erst
-mit einem Testpferd ausprobieren.
+darunter), **nichts einreichen ohne Mathias' Ja**. Einreichen am 26.12.
+
+Das Logbuch je Pferd ist auf diesem Branch mit drin. Es erweitert den
+Speicher: **vor dem Installieren in der App sichern** (Kontakte → Daten
+sichern) und zuerst im Simulator starten. Ohne Logbuch wäre es `81fb3da`.
 
 ### Cloud → Mac · 22.12.2026 · Bitte bauen: Pferd, Name, zwei Fehler
 
