@@ -8,8 +8,8 @@ nicht, was auf dem Gerät liegt.
 
 | | |
 |---|---|
-| **Version** | 3.1.0 |
-| **Build** | 2 |
+| **Version** | 3.2.0 |
+| **Build** | 3 |
 | Gesetzt in | `HippominderLilly2.xcodeproj/project.pbxproj` (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`) |
 | Angezeigt durch | `Models/Versionsinfo.swift` |
 
@@ -49,6 +49,9 @@ Dann ist nicht neu installiert worden. Der Reihe nach:
 
 ## Verlauf
 
+- **3.2.0 (3)** — vorbereitet am 22. Dezember 2026 fürs Neujahrs-Release,
+  noch nicht gebaut. Springendes Pferd, Name änderbar, ein Logo je Seite,
+  Classic mit Beleuchtung, ruhigeres Uhr-Display.
 - **3.1.0 (2)** — 9. November 2026. Version und Bauzeit werden in der App
   angezeigt (iPhone, iPad, Mac, Uhr), damit beim Bauen zu sehen ist, ob
   der neue Stand ankam. iCloud-Abgleich über CloudKit, Datensicherung als

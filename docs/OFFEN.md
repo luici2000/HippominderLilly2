@@ -11,6 +11,7 @@ wurde.
 
 ## Neu seit 22.12.2026 (Cloud, noch nicht gebaut)
 
+- [ ] **Neujahrs-Release:** eigene Liste in `docs/RELEASE-Neujahr.md`.
 - [ ] **[Build]** Springendes statt steigendes Pferd: Logo, App-Symbol
       (iPhone, Mac, Uhr, rotes Überfällig-Symbol), Silhouette, „Pferd +".
       Auf dem Gerät ansehen. iOS merkt sich alte Symbole manchmal bis zum

@@ -19,6 +19,15 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 ## Offen
 
+### Cloud → Mac · 22.12.2026, spät · Neujahrs-Release 3.2.0
+
+Mathias möchte zu Neujahr veröffentlichen. Plan und Hürden stehen in
+`docs/RELEASE-Neujahr.md`; bitte dort abhaken. Zuerst bauen (Nachricht
+darunter), **nichts einreichen ohne Mathias' Ja**. Das Logbuch je Pferd
+liegt getrennt auf `claude/beautiful-ride-8on9cj`, damit dieser Branch
+auch ohne es veröffentlicht werden kann. Es ändert den Speicher, also erst
+mit einem Testpferd ausprobieren.
+
 ### Cloud → Mac · 22.12.2026 · Bitte bauen: Pferd, Name, zwei Fehler
 
 Liegt auf dem gewohnten Branch `claude/ipad-coding-exploration-3Y3F6`

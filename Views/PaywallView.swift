@@ -43,10 +43,6 @@ struct PaywallView: View {
                                    text: "1 Pferd kostenlos")
                         FeatureRow(icon: "star.circle.fill", color: .orange,
                                    text: "Unbegrenzt viele Pferde")
-                        FeatureRow(icon: "bell.circle.fill", color: .blue,
-                                   text: "E-Mail-Benachrichtigungen")
-                        FeatureRow(icon: "calendar.circle.fill", color: .purple,
-                                   text: "Kalender-Integration")
                         FeatureRow(icon: "heart.circle.fill", color: .pink,
                                    text: "Unterstütze die Entwicklung")
                     }
@@ -142,7 +138,8 @@ struct PaywallView: View {
 struct FeatureRow: View {
     let icon: String
     let color: Color
-    let text: String
+    /// Als String kaeme der Text unuebersetzt an
+    let text: LocalizedStringKey
 
     var body: some View {
         HStack(spacing: 12) {

@@ -47,6 +47,7 @@ struct BetaInfoView: View {
                             .font(.caption2)
                             .foregroundColor(.secondary)
 
+                        #if DEBUG
                         Text("Beta-Testphase")
                             .font(.caption.bold())
                             .foregroundColor(.orange)
@@ -54,6 +55,7 @@ struct BetaInfoView: View {
                             .padding(.vertical, 4)
                             .background(Color.orange.opacity(0.15))
                             .cornerRadius(8)
+                        #endif
                     }
                     .padding(.top, 8)
 

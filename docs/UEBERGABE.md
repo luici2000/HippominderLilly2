@@ -60,6 +60,12 @@ Merge von Hand.
 
 Neueste zuerst. Format: Datum, welche Sitzung, was getan, was offen.
 
+### 22.12.2026, spät — Cloud
+
+**Getan:** Neujahrs-Release 3.2.0 (3) vorbereitet, siehe
+`docs/RELEASE-Neujahr.md`: Datenschutz-Manifeste, Store-Texte in fünf
+Sprachen, ehrliche Kaufseite. Nicht gebaut.
+
 ### 22.12.2026 — Cloud
 
 **Getan:** Springendes Pferd in Logo und Symbolen, nur noch ein Logo je Seite, Pferdename änderbar
