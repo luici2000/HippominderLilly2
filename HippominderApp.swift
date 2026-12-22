@@ -33,7 +33,7 @@ struct HippominderApp: App {
     /// oertlich weiter. Frueher stand hier ein fatalError - die App waere in
     /// dem Fall gar nicht erst gestartet.
     private static func ladeContainer() -> ModelContainer {
-        let schema = Schema([Horse.self])
+        let schema = Schema([Horse.self, LogbuchEintrag.self])
 
         do {
             return try ModelContainer(

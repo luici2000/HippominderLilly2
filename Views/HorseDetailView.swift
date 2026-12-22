@@ -47,6 +47,7 @@ struct HorseDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @ObservedObject var debugSettings = DebugSettings.shared
     @ObservedObject var globalSettings = GlobalSettings.shared
+    @ObservedObject private var storeManager = StoreManager.shared
 
     @State private var selectedEventType: Horse.EventType?
     @State private var selectedPhotoItem: PhotosPickerItem?
@@ -57,6 +58,8 @@ struct HorseDetailView: View {
     @State private var selectedBackgroundItem: PhotosPickerItem?
     /// Das eine Blatt, das gerade offen ist
     @State private var aktivesBlatt: HorseDetailBlatt?
+    /// Termin vor dem Oeffnen der Datumsauswahl, fuers Logbuch
+    @State private var datumVorher: (typ: Horse.EventType, datum: Date)?
 
     var body: some View {
         ScrollView {
@@ -293,6 +296,18 @@ struct HorseDetailView: View {
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("manageNotifications")
 
+                    NavigationLink(destination: LogbuchView(horse: horse)) {
+                        DesignedActionButton(
+                            title: "Logbuch",
+                            systemImage: "book.closed.fill",
+                            mode: globalSettings.designMode,
+                            subtitle: storeManager.hatPro ? nil : "Pro",
+                            trailingChevron: true
+                        )
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("logbook")
+
                     DesignedActionButton(
                         title: "Termine im Kalender speichern",
                         systemImage: "calendar.badge.plus",
@@ -331,13 +346,17 @@ struct HorseDetailView: View {
         ) {
             if let eventType = selectedEventType {
                 Button("War heute da") {
+                    Logbuch.warDa(horse, typ: eventType, am: debugSettings.simulatedDate, in: modelContext)
                     horse.setzeTermin(debugSettings.simulatedDate, fuer: eventType)
                     NotificationService.shared.scheduleAllNotifications(for: horse)
                     NotificationService.shared.updateBadge(using: modelContext)
                     WatchSyncService.shared.syncToWatch()
                 }
                 Button("Datum manuell wählen") {
-                    if let typ = selectedEventType { aktivesBlatt = .datumWaehlen(typ) }
+                    if let typ = selectedEventType {
+                        datumVorher = (typ, horse.holeTermin(fuer: typ))
+                        aktivesBlatt = .datumWaehlen(typ)
+                    }
                 }
                 Button("Abbrechen", role: .cancel) { }
             }
@@ -362,7 +381,11 @@ struct HorseDetailView: View {
         // derselben Ansicht - SwiftUI zeigt davon nur eines zuverlaessig,
         // der Rest blockierte sich gegenseitig: der Blumen-Dialog ging
         // irgendwann nicht mehr auf, und der Zuschnitt erschien nie.
-        .sheet(item: $aktivesBlatt) { blatt in
+        .sheet(item: $aktivesBlatt, onDismiss: {
+            guard let vorher = datumVorher else { return }
+            datumVorher = nil
+            Logbuch.datumGewaehlt(horse, typ: vorher.typ, vorher: vorher.datum, in: modelContext)
+        }) { blatt in
             switch blatt {
             case .datumWaehlen(let eventType):
                 DatePickerSheet(
@@ -653,7 +676,7 @@ struct DatePickerSheet: View {
     NavigationStack {
         HorseDetailView(horse: .preview)
     }
-    .modelContainer(for: Horse.self, inMemory: true)
+    .modelContainer(for: [Horse.self, LogbuchEintrag.self], inMemory: true)
 }
 #endif
 

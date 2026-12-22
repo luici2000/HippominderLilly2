@@ -52,6 +52,10 @@ Das **steigende** Pferd gehört zu Sunshine Horse Sports und steckte bis zum
 Classic trägt es das Display, sonst der Seitenkopf; auf iPad und Mac steht es
 über der Liste und nicht noch einmal rechts daneben.
 
+**Logbuch:** Wer einen Termin setzt, ruft **vorher** `Logbuch.warDa` auf,
+sonst fehlt der Besuch im Durchschnitt. Nicht in `setzeTermin` einbauen:
+das läuft auch auf der Uhr, und deren Speicher kennt kein Logbuch.
+
 ## Die drei Darstellungen
 
 `GlobalSettings.designMode` schaltet um, Umschalter in `HorseDetailView`.

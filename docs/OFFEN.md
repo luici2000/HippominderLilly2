@@ -12,6 +12,16 @@ wurde.
 ## Neu seit 22.12.2026 (Cloud, noch nicht gebaut)
 
 - [ ] **Neujahrs-Release:** eigene Liste in `docs/RELEASE-Neujahr.md`.
+- [ ] **[Build, neuer Speicher]** Logbuch je Pferd (Pro). Vorher in der App
+      sichern (Kontakte → Daten sichern). Dann:
+      1. `⌘U`, vor allem `LogbuchTests` und `HorseBackupServiceTests`.
+      2. Neue Fassung über die alte installieren → ist Bina noch da?
+      3. Beta-Info → „Pro testen", dann „War heute da" am iPhone und auf
+         der Uhr → steht der Besuch im Logbuch, samt dem davor?
+      4. Datum von Hand um zwei Tage verschieben → der Eintrag wandert
+         mit, es kommt keiner dazu.
+      5. Teilen → öffnet sich die Datei in Numbers oder Excel?
+      6. Erscheint der Eintrag auf dem zweiten Gerät?
 - [ ] **[Build]** Springendes statt steigendes Pferd: Logo, App-Symbol
       (iPhone, Mac, Uhr, rotes Überfällig-Symbol), Silhouette, „Pferd +".
       Auf dem Gerät ansehen. iOS merkt sich alte Symbole manchmal bis zum

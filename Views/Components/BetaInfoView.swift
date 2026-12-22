@@ -84,6 +84,9 @@ struct BetaInfoView: View {
                     #if DEBUG
                     Divider()
 
+                    Toggle("Pro testen (ohne Kauf)", isOn: $storeManager.proTesten)
+                        .padding(.horizontal)
+
                     VStack(spacing: 12) {
                         HStack {
                             Image(systemName: "clock.arrow.circlepath")

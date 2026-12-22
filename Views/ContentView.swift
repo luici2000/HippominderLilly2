@@ -515,6 +515,7 @@ struct ContentView: View {
                 // geloeschtes Pferd weiter an
                 if ausgewaehltesPferd == pferd { ausgewaehltesPferd = nil }
                 NotificationService.shared.removeAllNotifications(for: pferd)
+                Logbuch.loescheAlles(fuer: pferd.id, in: modelContext)
                 modelContext.delete(pferd)
             }
         }
@@ -609,6 +610,6 @@ struct HorseRowView: View {
 
 #Preview {
     ContentView()
-        .modelContainer(for: Horse.self, inMemory: true)
+        .modelContainer(for: [Horse.self, LogbuchEintrag.self], inMemory: true)
 }
 #endif

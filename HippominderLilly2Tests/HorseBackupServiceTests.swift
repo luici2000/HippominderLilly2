@@ -27,7 +27,7 @@ final class HorseBackupServiceTests: XCTestCase {
     /// Ein Speicher nur im Arbeitsspeicher: kein iCloud, keine Datei,
     /// nach dem Test spurlos weg.
     private func frischerSpeicher() throws -> ModelContext {
-        let schema = Schema([Horse.self])
+        let schema = Schema([Horse.self, LogbuchEintrag.self])
         let container = try ModelContainer(
             for: schema,
             // Without .none, SwiftData picks up the app's iCloud entitlement

@@ -117,6 +117,6 @@ struct AddHorseView: View {
 
 #Preview {
     AddHorseView()
-        .modelContainer(for: Horse.self, inMemory: true)
+        .modelContainer(for: [Horse.self, LogbuchEintrag.self], inMemory: true)
 }
 #endif

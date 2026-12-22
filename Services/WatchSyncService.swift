@@ -159,7 +159,9 @@ class WatchSyncService: NSObject, ObservableObject {
         switch action {
         case Self.actionTerminErledigt:
             guard let stamp = payload["datum"] as? TimeInterval else { return }
-            horse.setzeTermin(Date(timeIntervalSince1970: stamp), fuer: eventType)
+            let datum = Date(timeIntervalSince1970: stamp)
+            Logbuch.warDa(horse, typ: eventType, am: datum, in: context)
+            horse.setzeTermin(datum, fuer: eventType)
         case Self.actionIntervallGeaendert:
             guard let intervall = payload["intervall"] as? Int else { return }
             horse.setzeIntervall(max(1, intervall), fuer: eventType)

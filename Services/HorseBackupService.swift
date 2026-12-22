@@ -36,12 +36,20 @@ struct HorseBackupEntry: Codable {
     var notifyTierarzt: Bool
 }
 
+struct LogbuchBackupEntry: Codable {
+    var pferdID: UUID
+    var typ: String
+    var datum: Date
+}
+
 struct HorseBackup: Codable {
     /// Steigt, wenn sich das Format aendert - dann weiss ein spaeteres
     /// Einlesen, womit es zu tun hat
-    var version: Int = 1
+    var version: Int = 2
     var erstellt: Date
     var pferde: [HorseBackupEntry]
+    /// Seit Fassung 2. Optional, damit aeltere Sicherungen lesbar bleiben.
+    var logbuch: [LogbuchBackupEntry]?
 }
 
 // MARK: - Sichern und Zurueckholen
@@ -71,6 +79,9 @@ enum HorseBackupService {
                     notifyStallbesitzer: horse.notifyStallbesitzer,
                     notifyTierarzt: horse.notifyTierarzt
                 )
+            },
+            logbuch: try context.fetch(FetchDescriptor<LogbuchEintrag>(sortBy: [SortDescriptor(\.datum)])).map {
+                LogbuchBackupEntry(pferdID: $0.pferdID, typ: $0.typRaw, datum: $0.datum)
             }
         )
 
@@ -121,6 +132,11 @@ enum HorseBackupService {
                 context.insert(pferd)
                 neu += 1
             }
+        }
+
+        for eintrag in sicherung.logbuch ?? [] {
+            guard let typ = Horse.EventType(rawValue: eintrag.typ) else { continue }
+            Logbuch.fuegeEin(eintrag.pferdID, typ: typ, datum: eintrag.datum, in: context)
         }
 
         try context.save()

@@ -43,6 +43,8 @@ struct PaywallView: View {
                                    text: "1 Pferd kostenlos")
                         FeatureRow(icon: "star.circle.fill", color: .orange,
                                    text: "Unbegrenzt viele Pferde")
+                        FeatureRow(icon: "book.circle.fill", color: .blue,
+                                   text: "Logbuch für jedes Pferd")
                         FeatureRow(icon: "heart.circle.fill", color: .pink,
                                    text: "Unterstütze die Entwicklung")
                     }

@@ -26,6 +26,17 @@ class StoreManager: ObservableObject {
     /// Ob der Nutzer "Pro" gekauft hat
     @Published var isPro: Bool = false
 
+    #if DEBUG
+    /// Pro zum Ausprobieren ohne Kauf, Schalter in der Beta-Info.
+    /// Gibt es in der Store-Version nicht.
+    @Published var proTesten = UserDefaults.standard.bool(forKey: "debugProTesten") {
+        didSet { UserDefaults.standard.set(proTesten, forKey: "debugProTesten") }
+    }
+    var hatPro: Bool { isPro || proTesten }
+    #else
+    var hatPro: Bool { isPro }
+    #endif
+
     /// Verfuegbare Produkte aus dem App Store
     @Published var products: [Product] = []
 
@@ -140,7 +151,7 @@ class StoreManager: ObservableObject {
 
     /// Pruefen ob ein Pferd hinzugefuegt werden darf
     func canAddHorse(currentCount: Int) -> Bool {
-        return isPro || currentCount < StoreManager.freeHorseLimit
+        return hatPro || currentCount < StoreManager.freeHorseLimit
     }
 
     // MARK: - Private Helfer

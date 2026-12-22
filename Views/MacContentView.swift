@@ -135,6 +135,7 @@ struct MacContentView: View {
                                     // Wie am iPhone: sonst mahnt der Mac weiter
                                     // fuer ein Pferd, das es nicht mehr gibt
                                     NotificationService.shared.removeAllNotifications(for: horse)
+                                    Logbuch.loescheAlles(fuer: horse.id, in: modelContext)
                                     modelContext.delete(horse)
                                     try? modelContext.save()
                                     NotificationService.shared.updateBadge(using: modelContext)
@@ -328,6 +329,7 @@ struct MacHorseDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @ObservedObject var globalSettings = GlobalSettings.shared
     @ObservedObject var debugSettings = DebugSettings.shared
+    @ObservedObject private var storeManager = StoreManager.shared
 
     @State private var selectedEventType: Horse.EventType?
     @State private var showingActionSheet = false
@@ -340,6 +342,9 @@ struct MacHorseDetailView: View {
     @State private var showingCalendarAlert = false
     @State private var calendarAlertMessage = ""
     @State private var showingNotificationSettings = false
+    @State private var showingLogbuch = false
+    /// Termin vor dem Oeffnen der Datumsauswahl, fuers Logbuch
+    @State private var datumVorher: (typ: Horse.EventType, datum: Date)?
     /// true: das gewaehlte Foto wird Hintergrund der Glasbuehne,
     /// false: es wird das runde Profilbild
     @State private var waehltHintergrund = false
@@ -399,17 +404,23 @@ struct MacHorseDetailView: View {
         ) {
             if let eventType = selectedEventType {
                 Button("War heute da") {
+                    Logbuch.warDa(horse, typ: eventType, am: debugSettings.simulatedDate, in: modelContext)
                     horse.setzeTermin(debugSettings.simulatedDate, fuer: eventType)
                     NotificationService.shared.scheduleAllNotifications(for: horse)
                     NotificationService.shared.updateBadge(using: modelContext)
                 }
                 Button("Datum manuell wählen") {
+                    datumVorher = (eventType, horse.holeTermin(fuer: eventType))
                     showingDatePicker = true
                 }
                 Button("Abbrechen", role: .cancel) { }
             }
         }
-        .sheet(isPresented: $showingDatePicker) {
+        .sheet(isPresented: $showingDatePicker, onDismiss: {
+            guard let vorher = datumVorher else { return }
+            datumVorher = nil
+            Logbuch.datumGewaehlt(horse, typ: vorher.typ, vorher: vorher.datum, in: modelContext)
+        }) {
             if let eventType = selectedEventType {
                 MacDatePickerSheet(
                     title: "\(eventType.localizedName) Termin",
@@ -425,6 +436,17 @@ struct MacHorseDetailView: View {
                 )
                 .frame(width: 350, height: 380)
             }
+        }
+        .sheet(isPresented: $showingLogbuch) {
+            NavigationStack {
+                LogbuchView(horse: horse)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Fertig") { showingLogbuch = false }
+                        }
+                    }
+            }
+            .frame(width: 440, height: 560)
         }
         .sheet(isPresented: $showingNotificationSettings) {
             MacNotificationSettingsView(horse: horse)
@@ -727,6 +749,16 @@ struct MacHorseDetailView: View {
                 action: { showingNotificationSettings = true }
             )
             .accessibilityIdentifier("manageNotifications")
+
+            DesignedActionButton(
+                title: "Logbuch",
+                systemImage: "book.closed.fill",
+                mode: globalSettings.designMode,
+                subtitle: storeManager.hatPro ? nil : "Pro",
+                trailingChevron: true,
+                action: { showingLogbuch = true }
+            )
+            .accessibilityIdentifier("logbook")
 
             DesignedActionButton(
                 title: "Termine im Kalender speichern",
@@ -1498,6 +1530,6 @@ private func downscaleNSImage(_ image: NSImage, maxDim: CGFloat) -> NSImage {
 
 #Preview {
     MacContentView()
-        .modelContainer(for: Horse.self, inMemory: true)
+        .modelContainer(for: [Horse.self, LogbuchEintrag.self], inMemory: true)
 }
 #endif
