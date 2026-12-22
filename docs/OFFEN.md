@@ -19,6 +19,8 @@ wurde.
       Glas, Classic und Blume ansehen. Auf dem iPad hochkant mit
       eingeklappter Liste steht in Glas und Blume keins, das ist so gewollt.
       Die Zeitreise (Debug) liegt jetzt auf fünf Tipper aufs Pferdebild.
+- [ ] **[Build]** Classic: Taste „Beleuchtung" unter dem Display. Hell und
+      dunkel ansehen, auch im Dunkelmodus; bleibt die Wahl nach Neustart?
 - [ ] **[Build]** Pferdename ändern: auf der Detailseite den Namen antippen
       (iPhone, iPad, Mac). Kommt der neue Name in Liste, Uhr, Meldungen und
       Kalender an?

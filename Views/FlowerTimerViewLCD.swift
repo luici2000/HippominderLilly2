@@ -33,6 +33,7 @@ struct LCDFlowerTimerView: View {
     let interval: Int
     let nextDate: Date
     var roseSize: CGFloat = 86
+    @ObservedObject private var settings = GlobalSettings.shared
 
     private static let dateFormatter: DateFormatter = {
         let f = DateFormatter()
@@ -58,7 +59,8 @@ struct LCDFlowerTimerView: View {
             LCDRose(
                 filledPetals: filledPetals,
                 isExpired: isExpired,
-                size: roseSize
+                size: roseSize,
+                beleuchtet: settings.lcdBeleuchtet
             )
 
             // Symbol unter der Rose, links - so sitzt es auf dem Geraet. Der
@@ -150,19 +152,53 @@ struct LCDPanel<Content: View>: View {
     /// Bekommt die Rosengroesse, die zur gemessenen Displaybreite passt
     @ViewBuilder var content: (CGFloat) -> Content
 
+    @ObservedObject private var settings = GlobalSettings.shared
     @State private var bellOn = true
     /// Breite der Displayflaeche, gemessen
     @State private var breite: CGFloat = 0
 
     private var logoHoehe: CGFloat { LCDPanelMasse.logoHoehe(fuerBreite: breite) }
+    private var licht: Bool { settings.lcdBeleuchtet }
 
     var body: some View {
+        VStack(spacing: 8) {
+            display
+            lichtTaste
+        }
+    }
+
+    /// Schaltet das Hintergrundlicht. Unter dem Gehaeuse, weil im Display
+    /// jede Rose selbst eine Taste ist.
+    private var lichtTaste: some View {
+        Button {
+            withAnimation(.easeInOut(duration: 0.25)) { settings.lcdBeleuchtet.toggle() }
+        } label: {
+            Label("Beleuchtung", systemImage: licht ? "lightbulb.fill" : "lightbulb")
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(licht ? Color.primary : Color.secondary)
+                .padding(.horizontal, 14)
+                .frame(minHeight: 32)
+                .background {
+                    Capsule().fill(licht ? LCDPalette.lichtSchein.opacity(0.45) : Color.gray.opacity(0.12))
+                }
+                // Tippflaeche hoeher als die sichtbare Taste
+                .padding(.vertical, 6)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(licht ? .isSelected : [])
+        .accessibilityIdentifier("lcdLight")
+    }
+
+    private var display: some View {
         ZStack(alignment: .top) {
             // Displayflaeche
             RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .fill(
                     LinearGradient(
-                        colors: [LCDPalette.base, LCDPalette.baseEdge],
+                        colors: licht
+                            ? [LCDPalette.lichtBase, LCDPalette.lichtBaseEdge]
+                            : [LCDPalette.base, LCDPalette.baseEdge],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     )
@@ -232,6 +268,8 @@ struct LCDPanel<Content: View>: View {
                         .strokeBorder(Color.black.opacity(0.1), lineWidth: 0.5)
                 }
                 .shadow(color: .black.opacity(0.18), radius: 6, x: 3.2, y: 3.2)
+                // Licht strahlt nach allen Seiten, darum ohne Versatz
+                .shadow(color: LCDPalette.lichtSchein.opacity(licht ? 0.7 : 0), radius: 14)
         }
         .onAppear { syncBell() }
         // Ohne das bliebe die Glocke haengen, wenn ein Termin erledigt oder

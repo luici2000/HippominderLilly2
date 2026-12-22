@@ -64,8 +64,8 @@ Neueste zuerst. Format: Datum, welche Sitzung, was getan, was offen.
 
 **Getan:** Springendes Pferd in Logo und Symbolen, nur noch ein Logo je Seite, Pferdename änderbar
 (`Views/Components/PferdName.swift`), Mac räumt beim Löschen Meldungen und
-Kalender auf, iPhone plant Meldungen beim Öffnen neu. Branch
-`claude/beautiful-ride-8on9cj`.
+Kalender auf, iPhone plant Meldungen beim Öffnen neu, Classic-Display
+mit abschaltbarer Beleuchtung. Liegt auf dem gewohnten Branch.
 **Offen:** bauen und am Gerät ansehen, siehe `docs/OFFEN.md` ganz oben.
 
 ### 25.11.2026 — Mac

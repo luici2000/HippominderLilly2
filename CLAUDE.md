@@ -86,6 +86,9 @@ darum in `Models/LCDRose.swift`.
   Am Gerätefoto ist eine Rose nur rund ein **Fünftel** der Displaybreite,
   mit viel Leerraum rechts unter dem Logo. Davon weichen wir bewusst ab:
   das Gerät stand vor einem, die App liegt am anderen Ende des Zimmers.
+  **Beleuchtung** (22.12.2026): Taste unter dem Display, gelbgrünes
+  Hintergrundlicht, je Gerät gespeichert (`lcdBeleuchtet`), aus als Vorgabe.
+  Auf der Uhr absichtlich nicht — helle Fläche kostet Akku.
 - **Blume** — `FlowerTimerView.swift`. Mathias' vorgerenderte
   Icon-Composer-PNGs mit den drei Farbschemata.
 

@@ -36,6 +36,11 @@ class GlobalSettings: ObservableObject {
         didSet { UserDefaults.standard.set(designModeRaw, forKey: "designMode") }
     }
 
+    /// Hintergrundlicht des Classic-Displays, je Geraet
+    @Published var lcdBeleuchtet: Bool = false {
+        didSet { UserDefaults.standard.set(lcdBeleuchtet, forKey: "lcdBeleuchtet") }
+    }
+
     /// Freie Glasfarbe fuer die Glasblumen (RGB 0...1)
     @Published var glassTintRed: Double = 0.34 { didSet { persistTint() } }
     @Published var glassTintGreen: Double = 0.62 { didSet { persistTint() } }
@@ -48,6 +53,7 @@ class GlobalSettings: ObservableObject {
         if let saved = d.string(forKey: "designMode") {
             designModeRaw = saved
         }
+        lcdBeleuchtet = d.bool(forKey: "lcdBeleuchtet")
         if d.object(forKey: "glassTintRed") != nil {
             glassTintRed = d.double(forKey: "glassTintRed")
             glassTintGreen = d.double(forKey: "glassTintGreen")

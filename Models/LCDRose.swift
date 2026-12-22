@@ -27,6 +27,14 @@ enum LCDPalette {
     static let ghostFill = Color(red: 0.69, green: 0.72, blue: 0.65)
     /// Gehaeuse um das Display
     static let bezel = Color(red: 0.34, green: 0.36, blue: 0.34)
+
+    // Mit Hintergrundlicht: das Gelbgruen alter LED-Displays. Das Geraet von
+    // 2006 hatte keins - Wunsch von Mathias, 22.12.2026, abschaltbar.
+    static let lichtBase = Color(red: 0.80, green: 0.91, blue: 0.36)
+    static let lichtBaseEdge = Color(red: 0.66, green: 0.80, blue: 0.24)
+    static let lichtGhostFill = Color(red: 0.83, green: 0.93, blue: 0.44)
+    /// Schein um das Gehaeuse
+    static let lichtSchein = Color(red: 0.74, green: 0.90, blue: 0.26)
 }
 
 
@@ -36,6 +44,8 @@ struct LCDRose: View {
     let filledPetals: Int
     let isExpired: Bool
     var size: CGFloat = 86
+    /// Hintergrundlicht an? Die Uhr laesst es aus - ein heller Grund kostet Akku.
+    var beleuchtet = false
 
     private var petalWidth: CGFloat { size * LCDGeometry.petalWidth }
     private var petalLength: CGFloat { size * LCDGeometry.petalLength }
@@ -72,7 +82,7 @@ struct LCDRose: View {
             Capsule().fill(LCDPalette.on)
         } else {
             Capsule()
-                .fill(LCDPalette.ghostFill)
+                .fill(beleuchtet ? LCDPalette.lichtGhostFill : LCDPalette.ghostFill)
                 .overlay {
                     Capsule().strokeBorder(LCDPalette.ghostLine, lineWidth: konturBreite)
                 }

@@ -21,8 +21,8 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 ### Cloud → Mac · 22.12.2026 · Bitte bauen: Pferd, Name, zwei Fehler
 
-Branch **`claude/beautiful-ride-8on9cj`**, setzt auf `b0b30c2` auf (der
-Akku- und LCD-Stand vom 8.12. ist also mit drin). Bitte übernehmen, bauen
+Liegt auf dem gewohnten Branch `claude/ipad-coding-exploration-3Y3F6`
+(der Akku- und LCD-Stand vom 8.12. ist mit drin). Bitte holen, bauen
 und auf iPhone **und Uhr** installieren. Die Prüfliste steht oben in
 `docs/OFFEN.md`. Geprüft ist hier nur die Swift-Syntax (Swift 6.2.3 unter
 Linux) und die Namensregel; SwiftUI ließ sich nicht übersetzen, `⌘U` ist
