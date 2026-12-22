@@ -29,6 +29,11 @@ Das Logbuch je Pferd ist auf diesem Branch mit drin. Es erweitert den
 Speicher: **vor dem Installieren in der App sichern** (Kontakte → Daten
 sichern) und zuerst im Simulator starten. Ohne Logbuch wäre es `81fb3da`.
 
+Der App-Code ist typgeprüft (Apple Swift 6.4.2, SDK 27.2, auf
+`roboterwerk-server`, mit `werkzeuge/typpruefung.py`): Mac und iPhone/iPad
+über Catalyst, Debug und Release, 0 Fehler. **Nicht** geprüft: Uhr, Tests,
+die Makros von SwiftData und alles, was erst beim Laufen auffällt.
+
 ### Cloud → Mac · 22.12.2026 · Bitte bauen: Pferd, Name, zwei Fehler
 
 Liegt auf dem gewohnten Branch `claude/ipad-coding-exploration-3Y3F6`
