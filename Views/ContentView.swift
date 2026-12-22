@@ -230,6 +230,11 @@ struct ContentView: View {
 
     // MARK: - iPad: Liste links, Pferd rechts
 
+    /// Ist rechts das Classic-Display zu sehen? Dann steht das Logo dort.
+    private var displayZeigtLogo: Bool {
+        globalSettings.designMode == .classic && ausgewaehltesPferd != nil
+    }
+
     private var geteilteAnsicht: some View {
         NavigationSplitView {
             VStack(spacing: 0) {
@@ -257,6 +262,9 @@ struct ContentView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(height: 50)
+                        // In Classic traegt das Display rechts das Logo.
+                        // Durchsichtig statt weg, damit die Zeile nicht springt.
+                        .opacity(displayZeigtLogo ? 0 : 1)
                         .onTapGesture {
                             logoTapCount += 1
                             if logoTapCount >= 5 {
@@ -398,7 +406,7 @@ struct ContentView: View {
             // wieder oeffnen laesst.
             NavigationStack {
                 if let pferd = ausgewaehltesPferd {
-                    HorseDetailView(horse: pferd)
+                    HorseDetailView(horse: pferd, zeigtLogo: false)
                 } else {
                     auswahlHinweis
                 }
@@ -427,11 +435,14 @@ struct ContentView: View {
     /// Rechte Spalte, solange nichts gewaehlt ist
     private var auswahlHinweis: some View {
         VStack(spacing: 14) {
-            Image("horse_silhouette")
-                .resizable()
-                .scaledToFit()
-                .frame(height: 90)
-                .opacity(0.15)
+            // Ohne Pferde steht die Silhouette schon links in der Liste
+            if !horses.isEmpty {
+                Image("horse_silhouette")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: 90)
+                    .opacity(0.15)
+            }
             Text("Pferd auswählen")
                 .font(.title3)
                 .foregroundStyle(.secondary)

@@ -15,6 +15,10 @@ wurde.
       (iPhone, Mac, Uhr, rotes Überfällig-Symbol), Silhouette, „Pferd +".
       Auf dem Gerät ansehen. iOS merkt sich alte Symbole manchmal bis zum
       Neustart.
+- [ ] **[Build]** Nur noch ein Logo je Seite: iPhone, iPad und Mac, je in
+      Glas, Classic und Blume ansehen. Auf dem iPad hochkant mit
+      eingeklappter Liste steht in Glas und Blume keins, das ist so gewollt.
+      Die Zeitreise (Debug) liegt jetzt auf fünf Tipper aufs Pferdebild.
 - [ ] **[Build]** Pferdename ändern: auf der Detailseite den Namen antippen
       (iPhone, iPad, Mac). Kommt der neue Name in Liste, Uhr, Meldungen und
       Kalender an?

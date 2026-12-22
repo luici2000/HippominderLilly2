@@ -42,6 +42,8 @@ enum HorseDetailBlatt: Identifiable {
 
 struct HorseDetailView: View {
     @Bindable var horse: Horse
+    /// false auf dem iPad: dort steht das Logo schon ueber der Liste
+    var zeigtLogo = true
     @Environment(\.modelContext) private var modelContext
     @ObservedObject var debugSettings = DebugSettings.shared
     @ObservedObject var globalSettings = GlobalSettings.shared
@@ -59,24 +61,15 @@ struct HorseDetailView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                // Header mit Logo
-                Image("hippominder_logo")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 44)
-                    #if DEBUG
-                    .onTapGesture {
-                        logoTapCount += 1
-                        if logoTapCount >= 5 {
-                            aktivesBlatt = .zeitreise
-                            logoTapCount = 0
-                        }
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                            logoTapCount = 0
-                        }
-                    }
-                    #endif
-                    .padding(.top, 4)
+                // Genau ein Logo je Seite: In Classic traegt es schon das
+                // Display, auf dem iPad die Liste daneben.
+                if zeigtLogo && globalSettings.designMode != .classic {
+                    Image("hippominder_logo")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(height: 44)
+                        .padding(.top, 4)
+                }
 
                 // Debug-Indikator
                 #if DEBUG
@@ -128,6 +121,20 @@ struct HorseDetailView: View {
                     }
                     .offset(x: 2, y: 2)
                 }
+                // Zeitreise (nur Debug): fuenfmal aufs Pferdebild tippen. Hing
+                // frueher am Logo, das aber nicht mehr auf jeder Seite steht.
+                #if DEBUG
+                .onTapGesture {
+                    logoTapCount += 1
+                    if logoTapCount >= 5 {
+                        aktivesBlatt = .zeitreise
+                        logoTapCount = 0
+                    }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                        logoTapCount = 0
+                    }
+                }
+                #endif
 
                 // Darstellung umschalten
                 DesignModePicker(mode: Binding(

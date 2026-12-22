@@ -46,6 +46,8 @@ struct MacContentView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(height: 32)
+                        // In Classic traegt das Display rechts das Logo
+                        .opacity(globalSettings.designMode == .classic && selectedHorse != nil ? 0 : 1)
                         .onTapGesture {
                             logoTapCount += 1
                             if logoTapCount >= 5 {
@@ -171,11 +173,15 @@ struct MacContentView: View {
                 MacHorseDetailView(horse: horse)
             } else {
                 VStack(spacing: 12) {
-                    Image("hippominder_logo")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(height: 60)
-                        .opacity(0.3)
+                    // Das Logo steht schon ueber der Liste; ohne Pferde
+                    // steht dort auch die Silhouette
+                    if !horses.isEmpty {
+                        Image("horse_silhouette")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(height: 90)
+                            .opacity(0.15)
+                    }
                     Text("Wähle ein Pferd aus der Liste")
                         .font(.title3)
                         .foregroundColor(.secondary)
@@ -312,7 +318,7 @@ struct MacHorseRow: View {
 
 // MARK: - Detail-Ansicht (Mac) - Aufbau wie HorseDetailView auf dem iPhone
 
-/// Dieselbe Seite wie am iPhone: Logo, Name, rundes Bild, Umschalter der
+/// Dieselbe Seite wie am iPhone (nur ohne Logo): Name, rundes Bild, Umschalter der
 /// Darstellung, dann die drei Blumen (Glasbuehne / LCD / PNG-Blumen),
 /// darunter Erinnerung und Intervalle mit den Geraetetasten und die drei
 /// Aktionsknoepfe. Nur die Fotoquellen sind Mac-eigen (Finder, Mediathek,
@@ -345,11 +351,7 @@ struct MacHorseDetailView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                Image("hippominder_logo")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 44)
-                    .padding(.top, 4)
+                // Kein Logo hier: es steht ueber der Liste, in Classic im Display
 
                 #if DEBUG
                 if debugSettings.timeOffsetDays != 0 {

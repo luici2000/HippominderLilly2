@@ -48,6 +48,10 @@ Das **steigende** Pferd gehört zu Sunshine Horse Sports und steckte bis zum
 (Mathias hat es bemerkt). Vektorvorlage:
 `assets/HippominddrVaht.rtfd/ippomine.svg`.
 
+**Genau ein Logo je Seite** (Mathias, 22.12.2026: „zu viele Logos"). In
+Classic trägt es das Display, sonst der Seitenkopf; auf iPad und Mac steht es
+über der Liste und nicht noch einmal rechts daneben.
+
 ## Die drei Darstellungen
 
 `GlobalSettings.designMode` schaltet um, Umschalter in `HorseDetailView`.

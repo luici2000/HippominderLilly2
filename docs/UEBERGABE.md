@@ -62,7 +62,7 @@ Neueste zuerst. Format: Datum, welche Sitzung, was getan, was offen.
 
 ### 22.12.2026 — Cloud
 
-**Getan:** Springendes Pferd in Logo und Symbolen, Pferdename änderbar
+**Getan:** Springendes Pferd in Logo und Symbolen, nur noch ein Logo je Seite, Pferdename änderbar
 (`Views/Components/PferdName.swift`), Mac räumt beim Löschen Meldungen und
 Kalender auf, iPhone plant Meldungen beim Öffnen neu. Branch
 `claude/beautiful-ride-8on9cj`.
