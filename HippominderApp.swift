@@ -77,6 +77,7 @@ struct HippominderApp: App {
                 }
                 .onChange(of: scenePhase) { _, newPhase in
                     if newPhase == .active {
+                        planeMeldungenNeu()
                         WatchSyncService.shared.syncToWatch()
                     }
                     // Auch beim Verlassen: der Nutzer hat gerade vielleicht
@@ -119,6 +120,26 @@ struct HippominderApp: App {
         #if os(iOS)
         AppIconService.aktualisiere(for: horses)
         #endif
+    }
+
+    /// Meldungen auf den aktuellen Stand bringen, wenn die App nach vorne kommt.
+    ///
+    /// Ueber iCloud aendert auch ein anderes Geraet Termine und Namen. Geplant
+    /// wurde bisher nur beim Start - lief die App noch im Hintergrund, mahnte
+    /// das iPhone weiter fuer einen am Mac laengst eingetragenen Termin.
+    /// Bewusst ohne Kalender: der wuerde sonst bei jedem Oeffnen alle
+    /// Eintraege loeschen und neu anlegen.
+    private func planeMeldungenNeu() {
+        let context = sharedModelContainer.mainContext
+        guard let horses = try? context.fetch(FetchDescriptor<Horse>()) else { return }
+        for horse in horses {
+            for typ in Horse.EventType.allCases {
+                NotificationService.shared.scheduleNotification(
+                    for: horse, eventType: typ,
+                    daysBeforeEvent: horse.benachrichtigungTageVorher
+                )
+            }
+        }
     }
 
     /// Zahl am App-Symbol neu berechnen. Tage vergehen auch ohne die App,

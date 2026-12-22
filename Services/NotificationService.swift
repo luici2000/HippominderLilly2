@@ -204,7 +204,12 @@ class NotificationService {
         }
         center.removePendingNotificationRequests(withIdentifiers: identifiers)
         // Wird nur beim Loeschen eines Pferdes gerufen: Kalender mit aufraeumen
-        Task { @MainActor in KalenderService.shared.entfernen(horse) }
+        // Kennung und Name jetzt lesen - der Task laeuft erst nach dem Loeschen
+        let pferdID = horse.id
+        let pferdName = horse.name
+        Task { @MainActor in
+            KalenderService.shared.entfernen(pferdID: pferdID, pferdName: pferdName)
+        }
     }
 
     /// Geplante Benachrichtigungen entfernen, deren Pferd nicht mehr existiert

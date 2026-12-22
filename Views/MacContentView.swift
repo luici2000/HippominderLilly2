@@ -130,7 +130,12 @@ struct MacContentView: View {
                                     if selectedHorse?.id == horse.id {
                                         selectedHorse = nil
                                     }
+                                    // Wie am iPhone: sonst mahnt der Mac weiter
+                                    // fuer ein Pferd, das es nicht mehr gibt
+                                    NotificationService.shared.removeAllNotifications(for: horse)
                                     modelContext.delete(horse)
+                                    try? modelContext.save()
+                                    NotificationService.shared.updateBadge(using: modelContext)
                                 } label: {
                                     Label("Pferd löschen", systemImage: "trash")
                                 }
@@ -358,9 +363,7 @@ struct MacHorseDetailView: View {
                 }
                 #endif
 
-                Text(horse.name)
-                    .font(.largeTitle)
-                    .bold()
+                PferdName(horse: horse) { rescheduleNotifications() }
 
                 profilbild
 
@@ -1028,7 +1031,7 @@ struct MacAddHorseView: View {
 
                 Button("Speichern") { saveHorse() }
                     .keyboardShortcut(.defaultAction)
-                    .disabled(name.isEmpty)
+                    .disabled(Horse.bereinigterName(name) == nil)
             }
             .padding(.horizontal)
             .padding(.bottom)
@@ -1089,7 +1092,7 @@ struct MacAddHorseView: View {
 
     private func saveHorse() {
         let horse = Horse(
-            name: name,
+            name: Horse.bereinigterName(name) ?? name,
             imageData: imageData,
             hufschmiedIntervall: hufschmiedIntervall,
             impfungIntervall: impfungIntervall,

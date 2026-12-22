@@ -87,7 +87,7 @@ struct AddHorseView: View {
                     Button("Speichern") {
                         saveHorse()
                     }
-                    .disabled(name.isEmpty)
+                    .disabled(Horse.bereinigterName(name) == nil)
                 }
             }
             .onChange(of: selectedPhotoItem) { _, newItem in
@@ -102,7 +102,7 @@ struct AddHorseView: View {
 
     private func saveHorse() {
         let horse = Horse(
-            name: name,
+            name: Horse.bereinigterName(name) ?? name,
             imageData: imageData,
             hufschmiedIntervall: hufschmiedIntervall,
             impfungIntervall: impfungIntervall,

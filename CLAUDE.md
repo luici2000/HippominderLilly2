@@ -39,6 +39,15 @@ Maße als Anteil der Blumenbreite:
 | Blattlänge | 0,255 | 0,23 |
 | Mitte → Blattmitte | 0,363 | 0,354 |
 
+## Das Pferd im Logo — das springende
+
+Zum Hippominder gehört das **springende** Pferd, wie auf dem Gehäuse und im
+Display des Originalgeräts (`docs/original_geraet/hippominder Schrift.jpg`).
+Das **steigende** Pferd gehört zu Sunshine Horse Sports und steckte bis zum
+22.12.2026 fälschlich in Logo, App-Symbolen, Silhouette und „Pferd +"-Taste
+(Mathias hat es bemerkt). Vektorvorlage:
+`assets/HippominddrVaht.rtfd/ippomine.svg`.
+
 ## Die drei Darstellungen
 
 `GlobalSettings.designMode` schaltet um, Umschalter in `HorseDetailView`.

@@ -60,6 +60,14 @@ Merge von Hand.
 
 Neueste zuerst. Format: Datum, welche Sitzung, was getan, was offen.
 
+### 22.12.2026 — Cloud
+
+**Getan:** Springendes Pferd in Logo und Symbolen, Pferdename änderbar
+(`Views/Components/PferdName.swift`), Mac räumt beim Löschen Meldungen und
+Kalender auf, iPhone plant Meldungen beim Öffnen neu. Branch
+`claude/beautiful-ride-8on9cj`.
+**Offen:** bauen und am Gerät ansehen, siehe `docs/OFFEN.md` ganz oben.
+
 ### 25.11.2026 — Mac
 
 **Getan:** Die acht Backup-Tests sind zum ersten Mal gelaufen: **22 Tests,

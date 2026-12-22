@@ -9,6 +9,24 @@ wurde.
 
 ---
 
+## Neu seit 22.12.2026 (Cloud, noch nicht gebaut)
+
+- [ ] **[Build]** Springendes statt steigendes Pferd: Logo, App-Symbol
+      (iPhone, Mac, Uhr, rotes Überfällig-Symbol), Silhouette, „Pferd +".
+      Auf dem Gerät ansehen. iOS merkt sich alte Symbole manchmal bis zum
+      Neustart.
+- [ ] **[Build]** Pferdename ändern: auf der Detailseite den Namen antippen
+      (iPhone, iPad, Mac). Kommt der neue Name in Liste, Uhr, Meldungen und
+      Kalender an?
+- [ ] **[Build]** Pferd löschen bei eingeschaltetem Kalender-Abgleich, am
+      iPhone und am Mac → kein Absturz, Meldungen und Kalendereinträge weg?
+- [ ] **[Build, zwei Geräte]** Termin am Mac eintragen, iPhone-App aus dem
+      Hintergrund holen → plant sie die Meldung neu?
+- [ ] Bildschirmfotos in `docs/screenshots/` und das PDF der Anleitung
+      zeigen noch das alte Pferd.
+
+---
+
 ## Zuerst: ist überhaupt baubar?
 
 - [x] **[Build]** Baut das Projekt? Ja — am 10.11.2026 mit Xcode 27.1 für

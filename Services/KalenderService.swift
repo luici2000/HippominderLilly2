@@ -93,19 +93,24 @@ final class KalenderService {
         }
     }
 
-    /// Pferd geloescht: seine Eintraege raus
-    func entfernen(_ pferd: Horse) {
+    /// Pferd geloescht: seine Eintraege raus.
+    ///
+    /// Nimmt Kennung und Name statt des Pferdes: Das hier laeuft erst, wenn
+    /// das Pferd schon aus der Datenbank ist, und SwiftData kann beim Zugriff
+    /// auf ein geloeschtes Objekt abstuerzen.
+    func entfernen(pferdID: UUID, pferdName: String) {
+        wartend[pferdID]?.cancel()
+        wartend[pferdID] = nil
         guard istAn, darf else { return }
-        wartend[pferd.id]?.cancel()
         for typ in Horse.EventType.allCases {
-            try? loescheAlte(pferd, typ)
+            try? loescheAlte(pferdID: pferdID, pferdName: pferdName, typ)
         }
         try? store.commit()
     }
 
     private func eintragen(_ pferd: Horse) throws {
         for typ in Horse.EventType.allCases {
-            try loescheAlte(pferd, typ)
+            try loescheAlte(pferdID: pferd.id, pferdName: pferd.name, typ)
 
             let tag = Calendar.current.startOfDay(for: pferd.naechsterTermin(fuer: typ))
             let eintrag = EKEvent(eventStore: store)
@@ -132,7 +137,7 @@ final class KalenderService {
 
     /// Sucht ein Jahr zurueck und drei voraus - EventKit erlaubt hoechstens
     /// vier Jahre je Abfrage, und mehr als 999 Tage Intervall gibt es nicht.
-    private func loescheAlte(_ pferd: Horse, _ typ: Horse.EventType) throws {
+    private func loescheAlte(pferdID: UUID, pferdName: String, _ typ: Horse.EventType) throws {
         let kalender = Calendar.current
         let von = kalender.date(byAdding: .year, value: -1, to: .now) ?? .now
         let bis = kalender.date(byAdding: .day, value: -1,
@@ -140,7 +145,7 @@ final class KalenderService {
         let abfrage = store.predicateForEvents(withStart: von, end: bis, calendars: nil)
         for eintrag in store.events(matching: abfrage)
         where KalenderMarke.gehoertZu(titel: eintrag.title, notiz: eintrag.notes, url: eintrag.url,
-                                      pferdID: pferd.id, pferdName: pferd.name, typ: typ) {
+                                      pferdID: pferdID, pferdName: pferdName, typ: typ) {
             try store.remove(eintrag, span: .thisEvent, commit: false)
         }
     }

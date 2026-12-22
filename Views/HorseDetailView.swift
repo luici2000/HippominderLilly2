@@ -92,9 +92,7 @@ struct HorseDetailView: View {
                 #endif
 
                 // Pferdename
-                Text(horse.name)
-                    .font(.largeTitle)
-                    .bold()
+                PferdName(horse: horse) { rescheduleNotifications() }
 
                 // Pferdebild
                 ZStack(alignment: .bottomTrailing) {

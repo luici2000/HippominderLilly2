@@ -77,6 +77,15 @@ class Horse {
         self.benachrichtigungTageVorher = benachrichtigungTageVorher
     }
 
+    // MARK: - Name
+
+    /// Eingetippter Name ohne Leerzeichen am Rand; nil, wenn nichts uebrig
+    /// bleibt - ein Pferd ohne Namen waere in Liste und Meldungen unsichtbar.
+    static func bereinigterName(_ eingabe: String) -> String? {
+        let name = eingabe.trimmingCharacters(in: .whitespacesAndNewlines)
+        return name.isEmpty ? nil : name
+    }
+
     // MARK: - Berechnete Eigenschaften
 
     /// Plattformuebergreifende Bild-Property
