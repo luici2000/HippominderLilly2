@@ -30,6 +30,7 @@ for p in sorted(R.rglob('*.swift')):
     while (m:=re.search(r'#Predicate(<\w+>)?\s*\{',s)):
         e=block(s,m.end()-1);s=s[:m.start()]+'stubPredicate()'+'\n'*s[m.start():e].count('\n')+s[e:]
     s=re.sub(r'@Model\s*\n(?:final )?class (\w+) \{',r'\nfinal class \1: PersistentModel, Observable { required init(backingData: any BackingData<\1>) { fatalError() }; var persistentBackingData: any BackingData<\1> { get { fatalError() } set {} }; static var schemaMetadata: [Schema.PropertyMetadata] { [] }',s)
+    s=re.sub(r'(@State (?:private )?var \w+: [^=\n]*\?)[ \t]*$',r'\1 = nil',s,flags=re.M)
     s=re.sub(r'@State\b','@PruefState',s);s=re.sub(r'(_\w+ = )State\(',r'\1PruefState(',s)
     s=re.sub(r'@Attribute\([^)]*\) ','',s)
     s=re.sub(r'@Query(\([^\n]*\))? private var (\w+): \[(\w+)\]',lambda m:f'private var _{m[2]}: Query<{m[3]}, [{m[3]}]> = Query{m[1] or "()"}; private var {m[2]}: [{m[3]}] {{ _{m[2]}.wrappedValue }}',s)
@@ -38,7 +39,6 @@ z=O/'zz.swift';z.write_text('''import SwiftUI
 @propertyWrapper struct PruefState<V>: DynamicProperty {
     init(wrappedValue: V) {}
     init(initialValue: V) {}
-    init() where V: ExpressibleByNilLiteral {}
     var wrappedValue: V { get { fatalError() } nonmutating set {} }
     var projectedValue: Binding<V> { fatalError() }
 }
