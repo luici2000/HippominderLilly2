@@ -11,9 +11,15 @@ wurde.
 
 ## Neu seit 22.12.2026 (gebaut am 29.12., auf iPhone und Ultra 3)
 
-- [ ] **Vor dem Release:** iCloud-Abgleich klären. Am 29.12.2026 stand Binas
-      Hufschmied am Mac auf 42 Tagen, am iPhone auf 21, mit älterem Termin
-      am Mac.
+- [x] ~~**Vor dem Release:** iCloud-Abgleich klären (Bina: Mac 42 Tage,
+      iPhone 21).~~ 29.12.2026: kein Fehler im Abgleich. Der Mac hatte seit
+      dem 25.11., 17:37, keinen Import mehr abgeschlossen; alle Abweichungen
+      kamen danach am iPhone dazu. Nach rund 35 Sekunden Laufzeit waren
+      beide Pferde gleich.
+- [ ] **Abgleich in Gegenrichtung und im Betrieb:** Änderung am Mac → kommt
+      sie am iPhone an? Änderung am iPhone → erscheint sie am offenen Mac
+      ohne Neustart? Dem Mac fehlte dafür die Push-Berechtigung, seit
+      29.12.2026 in `HippominderLilly2-macOS.entitlements`. Noch ungeprüft.
 - [ ] **Neujahrs-Release:** eigene Liste in `docs/RELEASE-Neujahr.md`.
 - [ ] **[Build, neuer Speicher]** Logbuch je Pferd (Pro). Vorher in der App
       sichern (Kontakte → Daten sichern). Dann:

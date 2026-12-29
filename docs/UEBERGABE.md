@@ -60,6 +60,19 @@ Merge von Hand.
 
 Neueste zuerst. Format: Datum, welche Sitzung, was getan, was offen.
 
+### 29.12.2026, 20 Uhr — Mac, iCloud-Abgleich
+
+**Getan:** Unterschied bei Bina geklärt: Der Mac-Speicher war nur alt, der
+letzte abgeschlossene Import war am 25.11. Mac-App gestartet, nach rund
+35 Sekunden waren beide Pferde wie auf dem iPhone. Vorher gesichert nach
+`/Volumes/1TB_Live_Server/Archive/Hippominder/2026-12-29_Mac_vor_iCloud_Pruefung/`.
+Nebenbei gefunden und behoben: Auf dem Mac heißt der Push-Schlüssel
+`com.apple.developer.aps-environment`, die gemeinsame Datei hatte nur den
+iOS-Namen. Der Mac hat jetzt `HippominderLilly2-macOS.entitlements`; **neue
+Berechtigungen in beide Dateien eintragen.** Mac und iPhone gebaut, 0 Fehler.
+**Offen:** Mac → iPhone und Abgleich bei laufender App sind ungeprüft.
+Die Unit-Tests liefen nach dieser Änderung nicht noch einmal.
+
 ### 29.12.2026, 19 Uhr — Mac
 
 **Getan:** 3.2.0 (3) zum ersten Mal gebaut (iPhone mit Uhr, 0 Fehler),
