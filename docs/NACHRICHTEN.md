@@ -55,7 +55,18 @@ CloudKit-Schema auf Production setzen, Daten oder Apps löschen, force-push.
 Am Ende Logbuch in `docs/UEBERGABE.md`, Erledigtes hier und in
 `docs/OFFEN.md` abhaken, nur Geprüftes als geprüft, Commit und Push.
 
-#### Zwischenstand Mac · 29.12.2026, 18 Uhr — noch NICHT installiert
+#### Stand Mac · 29.12.2026, 19 Uhr — iPhone fertig, Uhr steht aus
+
+- **iPhone:** 3.2.0 (3) über 3.1.0 (2) installiert, ohne Simulatorlauf (mit
+  Mathias' Ja). App startet, Bildschirmfoto angesehen: springendes Logo,
+  Bauzeile „3.2.0 (3) · 29.12., 17:49". Beide Pferde mit Terminen,
+  Intervallen und Fotos gleich wie in der Sicherung direkt davor.
+  Das Symbol auf dem Home-Bildschirm hat noch niemand gesehen.
+- **Ultra 3:** nicht installiert, `devicectl` meldet sie als gesperrt.
+- Nützlich: `xcrun devicectl device capture screenshot --device <UDID>
+  --destination <png>` fotografiert das echte iPhone.
+
+#### Zwischenstand Mac · 29.12.2026, 18 Uhr — vor der Installation
 
 - **1:** Arbeitskopie war sauber, vorgespult auf `6f19b47`. Ein alter Stash
   vom 9.11. („automatisch vor dem Holen") liegt unberührt da.
@@ -82,7 +93,6 @@ Am Ende Logbuch in `docs/UEBERGABE.md`, Erledigtes hier und in
 - **Beobachtung:** Mac und iPhone sind nicht auf demselben Stand (Bina,
   Hufschmied: Mac 42 Tage, iPhone 21, und am Mac ein älterer Termin). Warum
   iCloud das nicht abgeglichen hat, ist ungeklärt. Vor dem Release klären.
-- **Offen:** Simulator, Installation (6), Nachprüfung (7).
 
 ### Cloud → Mac · 22.12.2026, spät · Neujahrs-Release 3.2.0
 
