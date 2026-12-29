@@ -19,7 +19,7 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 ## Offen
 
-### Cloud → Mac · 29.12.2026 · AUFTRAG: 3.2.0 (3) auf iPhone und Uhr
+### ERLEDIGT · Cloud → Mac · 29.12.2026 · AUFTRAG: 3.2.0 (3) auf iPhone und Uhr
 
 Mathias: „im iphone ist noch nicht das jumphorse". Ziel: 3.2.0 (3) mit dem
 springenden Pferd (Commit `454e347`, Branch-Stand `785d2bb` oder neuer) auf
@@ -33,7 +33,7 @@ nie mit Xcode gebaut. Mathias nur fragen, wenn es wirklich nur er kann
   Ein Worktree ist in Ordnung, solange genau dieser Stand gebaut wird.
 - [x] 2. `CLAUDE.md`, `docs/UEBERGABE.md`, dieses Postfach, `docs/OFFEN.md`
   und `docs/VERSION.md` lesen.
-- [ ] 3. Tests auf dem Mac, App und Uhr bauen, Fehler beheben. Zuerst im
+- [x] 3. *(Simulator entfiel, mit Mathias' Ja)* Tests auf dem Mac, App und Uhr bauen, Fehler beheben. Zuerst im
   Simulator starten und das App-Symbol ansehen: springend, nicht steigend.
 - [x] 4. `xcrun devicectl list devices`: sind iPhone und Uhr erreichbar?
 - [x] 5. **Vor dem Installieren sichern** (das Logbuch erweitert den
@@ -43,9 +43,9 @@ nie mit Xcode gebaut. Mathias nur fragen, wenn es wirklich nur er kann
   die Speicherdatei samt `-wal` und `-shm` darin liegt und lesbar ist.
   Gelingt das nicht: **nicht installieren**, sondern Mathias bitten, in der
   App Kontakte → „Daten sichern" zu tippen, und auf die Bestätigung warten.
-- [ ] 6. Erst mit geprüfter Sicherung **über** die alte App installieren,
+- [x] 6. Erst mit geprüfter Sicherung **über** die alte App installieren,
   iPhone und Uhr. Die alte App nie löschen.
-- [ ] 7. Melden: installierte Version, startet die App, sind die Pferde
+- [x] 7. Melden: installierte Version, startet die App, sind die Pferde
   (unter anderem Bina) noch da. Zeigt iOS das alte Symbol, hilft meist ein
   Neustart des iPhones; nicht selbst auslösen.
 
@@ -55,14 +55,19 @@ CloudKit-Schema auf Production setzen, Daten oder Apps löschen, force-push.
 Am Ende Logbuch in `docs/UEBERGABE.md`, Erledigtes hier und in
 `docs/OFFEN.md` abhaken, nur Geprüftes als geprüft, Commit und Push.
 
-#### Stand Mac · 29.12.2026, 19 Uhr — iPhone fertig, Uhr steht aus
+#### Stand Mac · 29.12.2026, 19 Uhr — iPhone und Ultra 3 fertig
 
 - **iPhone:** 3.2.0 (3) über 3.1.0 (2) installiert, ohne Simulatorlauf (mit
   Mathias' Ja). App startet, Bildschirmfoto angesehen: springendes Logo,
   Bauzeile „3.2.0 (3) · 29.12., 17:49". Beide Pferde mit Terminen,
   Intervallen und Fotos gleich wie in der Sicherung direkt davor.
   Das Symbol auf dem Home-Bildschirm hat noch niemand gesehen.
-- **Ultra 3:** nicht installiert, `devicectl` meldet sie als gesperrt.
+- **Ultra 3:** 3.2.0 (3) ist drauf, startet, Bildschirmfoto angesehen:
+  Bina und „Binas tegabuch" da. Als die Uhr entsperrt war, lag die neue
+  Version schon darauf, vermutlich über das iPhone (eingebettete Uhr-App).
+  Ein eigener `devicectl`-Versuch danach brach mit Verbindungsfehler ab,
+  ohne Schaden. Nächstes Mal erst Version abfragen, dann installieren.
+- **Ungeprüft:** Logbuch bedienen, Akku, Symbole auf den Home-Bildschirmen.
 - Nützlich: `xcrun devicectl device capture screenshot --device <UDID>
   --destination <png>` fotografiert das echte iPhone.
 

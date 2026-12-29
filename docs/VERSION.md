@@ -50,7 +50,7 @@ Dann ist nicht neu installiert worden. Der Reihe nach:
 ## Verlauf
 
 - **3.2.0 (3)** — vorbereitet am 22. Dezember 2026 fürs Neujahrs-Release,
-  am 29. Dezember gebaut und auf dem iPhone installiert. Springendes Pferd, Name änderbar, ein Logo je Seite,
+  am 29. Dezember gebaut und auf iPhone und Ultra 3 installiert. Springendes Pferd, Name änderbar, ein Logo je Seite,
   Classic mit Beleuchtung, ruhigeres Uhr-Display.
 - **3.1.0 (2)** — 9. November 2026. Version und Bauzeit werden in der App
   angezeigt (iPhone, iPad, Mac, Uhr), damit beim Bauen zu sehen ist, ob

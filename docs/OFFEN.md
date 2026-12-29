@@ -9,8 +9,11 @@ wurde.
 
 ---
 
-## Neu seit 22.12.2026 (gebaut am 29.12., auf dem iPhone installiert)
+## Neu seit 22.12.2026 (gebaut am 29.12., auf iPhone und Ultra 3)
 
+- [ ] **Vor dem Release:** iCloud-Abgleich klären. Am 29.12.2026 stand Binas
+      Hufschmied am Mac auf 42 Tagen, am iPhone auf 21, mit älterem Termin
+      am Mac.
 - [ ] **Neujahrs-Release:** eigene Liste in `docs/RELEASE-Neujahr.md`.
 - [ ] **[Build, neuer Speicher]** Logbuch je Pferd (Pro). Vorher in der App
       sichern (Kontakte → Daten sichern). Dann:

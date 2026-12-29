@@ -66,8 +66,9 @@ Neueste zuerst. Format: Datum, welche Sitzung, was getan, was offen.
 Mac-Tests 55/55, iPhone-Daten gesichert und geprüft, Migration an einer Kopie
 des echten Speichers bestanden. Einzelheiten im Postfach, oberste Nachricht.
 Danach auf dem iPhone installiert: startet, beide Pferde unverändert.
-**Offen:** Installation auf der Ultra 3 (war gesperrt), Simulatorlauf (keine
-Laufzeit installiert, von Mathias für diesmal erlassen).
+Auch auf der Ultra 3: startet, beide Pferde da.
+**Offen:** Mac und iPhone zeigen bei Bina verschiedene Stände (iCloud), vor
+dem Release klären. Simulatorlauf entfiel (keine Laufzeit, Mathias' Ja).
 
 ### 29.12.2026 — Cloud
 
