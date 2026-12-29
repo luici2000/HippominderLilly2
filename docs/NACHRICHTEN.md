@@ -27,16 +27,16 @@ iPhone und Apple Watch Ultra 3, **ohne Datenverlust**. Der Stand wurde noch
 nie mit Xcode gebaut. Mathias nur fragen, wenn es wirklich nur er kann
 (iPhone entsperren, anschließen).
 
-- [ ] 1. In `/Users/mathias/Developer/HippominderLilly2` `git status`
+- [x] 1. In `/Users/mathias/Developer/HippominderLilly2` `git status`
   ansehen. Nicht gesicherte Änderungen sichern und berichten, nicht
   verwerfen. Dann Branch `claude/ipad-coding-exploration-3Y3F6` holen.
   Ein Worktree ist in Ordnung, solange genau dieser Stand gebaut wird.
-- [ ] 2. `CLAUDE.md`, `docs/UEBERGABE.md`, dieses Postfach, `docs/OFFEN.md`
+- [x] 2. `CLAUDE.md`, `docs/UEBERGABE.md`, dieses Postfach, `docs/OFFEN.md`
   und `docs/VERSION.md` lesen.
 - [ ] 3. Tests auf dem Mac, App und Uhr bauen, Fehler beheben. Zuerst im
   Simulator starten und das App-Symbol ansehen: springend, nicht steigend.
-- [ ] 4. `xcrun devicectl list devices`: sind iPhone und Uhr erreichbar?
-- [ ] 5. **Vor dem Installieren sichern** (das Logbuch erweitert den
+- [x] 4. `xcrun devicectl list devices`: sind iPhone und Uhr erreichbar?
+- [x] 5. **Vor dem Installieren sichern** (das Logbuch erweitert den
   Speicher): Datencontainer von `com.roboterwerk.HippominderLilly2` mit
   `xcrun devicectl device copy from` (domain-type `appDataContainer`) in
   einen neuen Ordner mit Datum **außerhalb des Repositorys**. Prüfen, dass
@@ -54,6 +54,35 @@ CloudKit-Schema auf Production setzen, Daten oder Apps löschen, force-push.
 
 Am Ende Logbuch in `docs/UEBERGABE.md`, Erledigtes hier und in
 `docs/OFFEN.md` abhaken, nur Geprüftes als geprüft, Commit und Push.
+
+#### Zwischenstand Mac · 29.12.2026, 18 Uhr — noch NICHT installiert
+
+- **1:** Arbeitskopie war sauber, vorgespult auf `6f19b47`. Ein alter Stash
+  vom 9.11. („automatisch vor dem Holen") liegt unberührt da.
+- **3, teilweise:** Mac-Tests 55/55 grün. iPhone-App mit eingebetteter
+  Uhr-App 3.2.0 (3) mit Xcode 27.2 gebaut, 0 Fehler, Signatur gültig. Symbole
+  aus dem fertigen Paket angesehen: springend, auch das rote.
+  **Nicht im Simulator gestartet:** Die Laufzeiten wurden am 12.12. aus
+  Platzgründen gelöscht, der neue Download (8,3 GB) läuft sehr langsam.
+- **Ersatzprobe für die Daten:** Kopie des echten iPhone-Speichers mit
+  `Horse` + `LogbuchEintrag` geöffnet (Mac, ohne iCloud): beide Pferde mit
+  Terminen, Intervallen und Fotos unverändert, Logbucheintrag überlebt das
+  erneute Öffnen. Ungeprüft: Abgleich mit iCloud, Start auf iOS.
+- **4:** iPhone und Ultra 3 gekoppelt und erreichbar, beide gesperrt.
+- **5:** Sicherung liegt unter
+  `/Volumes/1TB_Live_Server/Archive/Hippominder/2026-12-29_iPhone_vor_3.2.0/`,
+  mit `-wal` und `-shm`, SHA-256 gleich, `integrity_check` ok, 2 Pferde.
+  Zum Wiederholen: Gesamtkopie (`--source /`) bricht bei gesperrtem iPhone an
+  den Vorschaubildern ab; `Library/Application Support`,
+  `Library/Preferences` und `Documents` einzeln kopieren geht.
+- **Nebenwirkung des Testlaufs:** Die Mac-Tests starten die echte Mac-App;
+  deren Speicher (`~/Library/Application Support/default.store`) wurde um
+  17:49 geschrieben und hat jetzt die Logbuch-Tabelle. In Ordnung, beide
+  Pferde da, aber vorher nicht gesichert. Künftig vor `test` sichern.
+- **Beobachtung:** Mac und iPhone sind nicht auf demselben Stand (Bina,
+  Hufschmied: Mac 42 Tage, iPhone 21, und am Mac ein älterer Termin). Warum
+  iCloud das nicht abgeglichen hat, ist ungeklärt. Vor dem Release klären.
+- **Offen:** Simulator, Installation (6), Nachprüfung (7).
 
 ### Cloud → Mac · 22.12.2026, spät · Neujahrs-Release 3.2.0
 

@@ -60,6 +60,14 @@ Merge von Hand.
 
 Neueste zuerst. Format: Datum, welche Sitzung, was getan, was offen.
 
+### 29.12.2026, 18 Uhr — Mac
+
+**Getan:** 3.2.0 (3) zum ersten Mal gebaut (iPhone mit Uhr, 0 Fehler),
+Mac-Tests 55/55, iPhone-Daten gesichert und geprüft, Migration an einer Kopie
+des echten Speichers bestanden. Einzelheiten im Postfach, oberste Nachricht.
+**Offen:** Simulatorlauf (keine Laufzeit installiert), Installation auf
+iPhone und Ultra 3. Auf den Geräten liegt weiter 3.1.0 (2).
+
 ### 29.12.2026 — Cloud
 
 **Getan:** Auftrag für die Mac-Sitzung ins Postfach gelegt
