@@ -19,6 +19,42 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 ## Offen
 
+### Cloud → Mac · 29.12.2026 · AUFTRAG: 3.2.0 (3) auf iPhone und Uhr
+
+Mathias: „im iphone ist noch nicht das jumphorse". Ziel: 3.2.0 (3) mit dem
+springenden Pferd (Commit `454e347`, Branch-Stand `785d2bb` oder neuer) auf
+iPhone und Apple Watch Ultra 3, **ohne Datenverlust**. Der Stand wurde noch
+nie mit Xcode gebaut. Mathias nur fragen, wenn es wirklich nur er kann
+(iPhone entsperren, anschließen).
+
+- [ ] 1. In `/Users/mathias/Developer/HippominderLilly2` `git status`
+  ansehen. Nicht gesicherte Änderungen sichern und berichten, nicht
+  verwerfen. Dann Branch `claude/ipad-coding-exploration-3Y3F6` holen.
+  Ein Worktree ist in Ordnung, solange genau dieser Stand gebaut wird.
+- [ ] 2. `CLAUDE.md`, `docs/UEBERGABE.md`, dieses Postfach, `docs/OFFEN.md`
+  und `docs/VERSION.md` lesen.
+- [ ] 3. Tests auf dem Mac, App und Uhr bauen, Fehler beheben. Zuerst im
+  Simulator starten und das App-Symbol ansehen: springend, nicht steigend.
+- [ ] 4. `xcrun devicectl list devices`: sind iPhone und Uhr erreichbar?
+- [ ] 5. **Vor dem Installieren sichern** (das Logbuch erweitert den
+  Speicher): Datencontainer von `com.roboterwerk.HippominderLilly2` mit
+  `xcrun devicectl device copy from` (domain-type `appDataContainer`) in
+  einen neuen Ordner mit Datum **außerhalb des Repositorys**. Prüfen, dass
+  die Speicherdatei samt `-wal` und `-shm` darin liegt und lesbar ist.
+  Gelingt das nicht: **nicht installieren**, sondern Mathias bitten, in der
+  App Kontakte → „Daten sichern" zu tippen, und auf die Bestätigung warten.
+- [ ] 6. Erst mit geprüfter Sicherung **über** die alte App installieren,
+  iPhone und Uhr. Die alte App nie löschen.
+- [ ] 7. Melden: installierte Version, startet die App, sind die Pferde
+  (unter anderem Bina) noch da. Zeigt iOS das alte Symbol, hilft meist ein
+  Neustart des iPhones; nicht selbst auslösen.
+
+**Nicht:** im App Store einreichen, zu App Store Connect hochladen, das
+CloudKit-Schema auf Production setzen, Daten oder Apps löschen, force-push.
+
+Am Ende Logbuch in `docs/UEBERGABE.md`, Erledigtes hier und in
+`docs/OFFEN.md` abhaken, nur Geprüftes als geprüft, Commit und Push.
+
 ### Cloud → Mac · 22.12.2026, spät · Neujahrs-Release 3.2.0
 
 Mathias möchte zu Neujahr veröffentlichen. Plan und Hürden stehen in

@@ -60,6 +60,14 @@ Merge von Hand.
 
 Neueste zuerst. Format: Datum, welche Sitzung, was getan, was offen.
 
+### 29.12.2026 — Cloud
+
+**Getan:** Auftrag für die Mac-Sitzung ins Postfach gelegt
+(`docs/NACHRICHTEN.md`, oberste Nachricht). Kein Code geändert.
+**Offen:** 3.2.0 (3) ist weder gebaut noch installiert. Die Cloud durfte die
+Mac-Sitzung nicht selbst starten: Mathias' Ja auf der Freigabekarte wurde
+zweimal nicht gezählt (`elevate_not_confirmed`).
+
 ### 22.12.2026, spät — Cloud
 
 **Getan:** Neujahrs-Release 3.2.0 (3) vorbereitet, siehe
