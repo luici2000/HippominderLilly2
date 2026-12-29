@@ -67,6 +67,10 @@ Neueste zuerst. Format: Datum, welche Sitzung, was getan, was offen.
 **Offen:** 3.2.0 (3) ist weder gebaut noch installiert. Die Cloud durfte die
 Mac-Sitzung nicht selbst starten: Mathias' Ja auf der Freigabekarte wurde
 zweimal nicht gezählt (`elevate_not_confirmed`).
+**Auch versucht, geht nicht:** Desktop Commander sieht nur
+`roboterwerk-server` (kein Xcode, kein SSH-Schlüssel), am MacBook ist
+Port 22 zu. Die Sitzung `claude-opus55-lead` ist aus der Cloud nicht
+erreichbar. Der Auftrag muss in einer Sitzung auf dem MacBook starten.
 
 ### 22.12.2026, spät — Cloud
 
