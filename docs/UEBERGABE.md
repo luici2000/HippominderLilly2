@@ -60,6 +60,13 @@ Merge von Hand.
 
 Neueste zuerst. Format: Datum, welche Sitzung, was getan, was offen.
 
+### 30.12.2026 — Mac
+
+**Getan:** 3.2.0 (3) mit Sicherung auf dem iPad installiert und geprüft,
+dazu auf dem Mac nach `/Applications` gelegt. Einzelheiten im Postfach.
+**Offen:** Symbole auf den Home-Bildschirmen ansehen. Ultra 3 war heute
+nicht erreichbar.
+
 ### 29.12.2026, 20 Uhr — Mac, iCloud-Abgleich
 
 **Getan:** Unterschied bei Bina geklärt: Der Mac-Speicher war nur alt, der

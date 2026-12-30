@@ -19,7 +19,7 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 ## Offen
 
-### Cloud → Mac · 30.12.2026 · Auch aufs iPad
+### ERLEDIGT · Cloud → Mac · 30.12.2026 · Auch aufs iPad
 
 Mathias: „Am iPad ist auch noch ne alte Version, entsperrt ist iPhone und
 iPad". 3.2.0 (3) also auf **iPhone, iPad und Uhr** installieren. Fürs iPad
@@ -27,6 +27,17 @@ gilt dasselbe wie fürs iPhone: erst den Datencontainer sichern und die
 Sicherung prüfen, dann über die alte App installieren, nie löschen. Fehlt
 das iPad im Profil, mit automatischer Signierung für das Gerät neu bauen.
 Danach auf jedem Gerät Version, Symbol und Pferde (Bina) prüfen.
+
+#### Stand Mac · 30.12.2026, vormittags
+
+- **iPad:** 3.2.0 (3) über 3.1.0 (2) installiert, startet, Bildschirmfoto
+  angesehen: springendes Logo, beide Pferde. Alle Pferdedaten gleich wie in
+  der geprüften Sicherung davor:
+  `/Volumes/1TB_Live_Server/Archive/Hippominder/2026-12-30_iPad_vor_3.2.0/`.
+- **iPhone:** heute abgefragt, 3.2.0 (3) ist drauf. Nicht neu installiert.
+- **Ultra 3:** heute nicht erreichbar; Stand vom 29.12. war 3.2.0 (3).
+- **Mac:** 3.2.0 (3) als Debug-Fassung in `/Applications/Hippominder.app`.
+- **Ungeprüft:** Symbole auf den Home-Bildschirmen, das muss Mathias sehen.
 
 ### ERLEDIGT · Cloud → Mac · 29.12.2026 · AUFTRAG: 3.2.0 (3) auf iPhone und Uhr
 
