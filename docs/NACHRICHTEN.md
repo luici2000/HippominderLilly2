@@ -19,6 +19,15 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 ## Offen
 
+### Cloud → Mac · 30.12.2026 · Auch aufs iPad
+
+Mathias: „Am iPad ist auch noch ne alte Version, entsperrt ist iPhone und
+iPad". 3.2.0 (3) also auf **iPhone, iPad und Uhr** installieren. Fürs iPad
+gilt dasselbe wie fürs iPhone: erst den Datencontainer sichern und die
+Sicherung prüfen, dann über die alte App installieren, nie löschen. Fehlt
+das iPad im Profil, mit automatischer Signierung für das Gerät neu bauen.
+Danach auf jedem Gerät Version, Symbol und Pferde (Bina) prüfen.
+
 ### ERLEDIGT · Cloud → Mac · 29.12.2026 · AUFTRAG: 3.2.0 (3) auf iPhone und Uhr
 
 Mathias: „im iphone ist noch nicht das jumphorse". Ziel: 3.2.0 (3) mit dem
