@@ -19,6 +19,37 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 ## Offen
 
+### Cloud → Mac · 31.12.2026 · AUFTRAG: eigene Projekte, dann privat stellen
+
+Mathias hat zu allem Ja gesagt (31.12.: „Darfst ja eh beides", „Ja alles
+machen bitte"). Die Cloud darf keine Projekte anlegen, das MacBook schon.
+Mathias nur fragen, wenn eine Anmeldung nötig ist.
+
+- [ ] 1. `gh auth status`. Fehlt die Anmeldung, Mathias einmal `gh auth login`
+  im Browser bestätigen lassen.
+- [ ] 2. **Android, privat:** `git clone -b main docs/android/hippominder-android.bundle`
+  in einen Ordner **außerhalb** dieses Projekts, dann
+  `gh repo create luici2000/hippominder-android --private`, Remote auf GitHub
+  umstellen, `main` hochladen. Prüfen, dass es wirklich privat ist.
+- [ ] 3. **Webseite, öffentlich:** `gh repo create luici2000/hippominder-web --public`
+  mit genau den drei Dateien aus `docs/web/` und einer leeren `.nojekyll`,
+  sonst nichts. GitHub Pages einschalten (`main`, Ordner `/`).
+- [ ] 4. Diese Adressen aufrufen, beide müssen den neuen Text zeigen
+  (Datenschutz: „in deinem privaten iCloud-Speicher"):
+  `https://luici2000.github.io/hippominder-web/privacy-policy.html` und
+  `https://luici2000.github.io/hippominder-web/support.html`
+- [ ] 5. In diesem Projekt alle Verweise von `luici2000.github.io/HippominderLilly2/`
+  auf `luici2000.github.io/hippominder-web/` ändern, pushen.
+- [ ] 6. **App Store Connect:** Datenschutz- und Support-Adresse der App auf die
+  neuen umstellen, falls dort schon die alten stehen, auch bei TestFlight.
+  Dafür muss Mathias angemeldet sein.
+- [ ] 7. **Erst wenn 1 bis 6 erledigt sind:** `HippominderLilly2` auf privat
+  stellen. Danach prüfen: `git pull` und `git push` gehen noch, die neuen
+  Seiten sind weiter erreichbar. Die alten Adressen sind dann weg.
+
+**Nicht:** Projekte löschen, Verlauf umschreiben, force-push, andere Projekte
+von Mathias ändern, etwas im App Store einreichen.
+
 ### Cloud → Lilly Tablet · 31.12.2026 · Android-Testfassung ist fertig
 
 Branch `claude/ipad-coding-exploration-3Y3F6`, alles unter `docs/android/`,
