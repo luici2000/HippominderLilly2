@@ -15,9 +15,10 @@ Beleuchtung geschaltet, Erinnerung kam um 9 Uhr bei beendeter App, Wecker
 steht nach Neustart und nach Update wieder. **Nicht geprüft:** echtes Gerät,
 Samsung, Foto wählen, Mail-App, Sicherungsdatei von einem echten iPhone.
 
-Mathias am 31.12. zum Konto: Er hat auch den MJ Onlinehandel als Firma,
-privat und Firmen haben derzeit dieselbe Anschrift. Die Kontoart ist damit
-noch nicht ausdrücklich entschieden.
+**Entschieden (Mathias, 31.12.2026):** Das Google-Konto läuft auf eine Firma,
+und Android bekommt ein eigenes, privates Repository. Beides anlegen kann nur
+Mathias selbst. **Dieses Repository hier ist öffentlich:** nichts Persönliches
+hineinschreiben.
 
 Ab hier die Einschätzung von vor dem Bau.
 
@@ -63,7 +64,7 @@ Testpflicht (Punkt 5).
   Weichzeichner, den Android erst ab Version 12 selbst mitbringt. Das
   Lenovo Tab M7 mit Android 11 kann ihn also nicht zeigen.
 - **Erinnerungen sind das Risiko.** Manche Hersteller, auch Samsung, bremsen
-  Apps im Hintergrund. Darum auf Patricks Samsung testen, nicht nur am Tablet.
+  Apps im Hintergrund. Darum auf einem Samsung testen, nicht nur am Tablet.
 
 **Statt iCloud:** Für Version 1 genügen Androids automatische Sicherung
 (privater Bereich im Google-Konto, höchstens 25 MB je App) und die

@@ -36,9 +36,10 @@ Das legt das Beispielpferd „Demo" an (Hufschmied in 3 Tagen, Wurmkur
 - [ ] Sicherungsdatei vom iPhone einlesen (Kontakte → Daten sichern)
 - [ ] Erinnerung am nächsten Morgen um 9, Gerät über Nacht liegen lassen.
       Dafür Termin so setzen, dass er morgen in 3 Tagen fällig ist.
-- [ ] Später dasselbe auf Patricks Samsung
+- [ ] Später dasselbe auf einem Samsung
 
-Ergebnis bitte hier eintragen. Google-Konto weiter nicht anlegen.
+Ergebnis bitte hier eintragen. Google-Konto: Firma ist entschieden, angelegt wird es nur mit Mathias.
+Dieses Repository ist öffentlich, bitte nichts Persönliches eintragen.
 
 ### ERLEDIGT · Cloud → Mac · 30.12.2026 · Auch aufs iPad
 
