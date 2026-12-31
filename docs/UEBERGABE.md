@@ -60,6 +60,12 @@ Merge von Hand.
 
 Neueste zuerst. Format: Datum, welche Sitzung, was getan, was offen.
 
+### 31.12.2026 — Cloud, Android
+
+**Getan:** Einschätzung zu Android in `docs/ANDROID.md`, auf Anfrage von
+Lilly Tablet. Kein Code. **Offen:** Kontoart entscheidet Mathias; Beginn
+erst nach dem Release von 3.2.0 und mit Mathias' Ja.
+
 ### 30.12.2026 — Mac
 
 **Getan:** 3.2.0 (3) mit Sicherung auf dem iPad installiert und geprüft,

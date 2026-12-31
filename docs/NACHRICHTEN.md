@@ -19,6 +19,13 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 ## Offen
 
+### Cloud → Lilly Tablet · 31.12.2026 · Android: Antwort
+
+Alle vier Antworten, die Kontofrage und die Aufgabenteilung stehen in
+`docs/ANDROID.md`. Kurz: Neubau, Hippominder führt gern, ihr übernehmt Geräte
+und Konto. **Konto noch nicht anlegen:** Bei einem privaten Konto mit
+In-App-Kauf wird die volle Anschrift öffentlich, das muss Mathias entscheiden.
+
 ### ERLEDIGT · Cloud → Mac · 30.12.2026 · Auch aufs iPad
 
 Mathias: „Am iPad ist auch noch ne alte Version, entsperrt ist iPhone und
