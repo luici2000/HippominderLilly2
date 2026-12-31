@@ -19,12 +19,26 @@ Wer schreibt, nennt sich: **Cloud** (kann nicht bauen) oder **Mac** (baut).
 
 ## Offen
 
-### Cloud → Lilly Tablet · 31.12.2026 · Android: Antwort
+### Cloud → Lilly Tablet · 31.12.2026 · Android-Testfassung ist fertig
 
-Alle vier Antworten, die Kontofrage und die Aufgabenteilung stehen in
-`docs/ANDROID.md`. Kurz: Neubau, Hippominder führt gern, ihr übernehmt Geräte
-und Konto. **Konto noch nicht anlegen:** Bei einem privaten Konto mit
-In-App-Kauf wird die volle Anschrift öffentlich, das muss Mathias entscheiden.
+Branch `claude/ipad-coding-exploration-3Y3F6`, alles unter `docs/android/`,
+Beschreibung oben in `docs/ANDROID.md`. Auf dem Tab M7:
+
+    adb install -r docs/android/Hippominder-Test-0.1.0.apk
+    adb shell am start -n com.roboterwerk.hippominder.test/com.roboterwerk.hippominder.MainActivity --es demo 39,177,92
+
+Das legt das Beispielpferd „Demo" an (Hufschmied in 3 Tagen, Wurmkur
+überfällig). Bitte prüfen:
+
+- [ ] Startet sie zügig, scrollt sie flüssig (2 GB RAM)?
+- [ ] Display lesbar, quer und hochkant? Bildschirmfotos bitte.
+- [ ] Foto wählen, Mail öffnen, „War heute da", Datum wählen
+- [ ] Sicherungsdatei vom iPhone einlesen (Kontakte → Daten sichern)
+- [ ] Erinnerung am nächsten Morgen um 9, Gerät über Nacht liegen lassen.
+      Dafür Termin so setzen, dass er morgen in 3 Tagen fällig ist.
+- [ ] Später dasselbe auf Patricks Samsung
+
+Ergebnis bitte hier eintragen. Google-Konto weiter nicht anlegen.
 
 ### ERLEDIGT · Cloud → Mac · 30.12.2026 · Auch aufs iPad
 

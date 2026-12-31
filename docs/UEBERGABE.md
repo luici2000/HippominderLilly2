@@ -62,9 +62,9 @@ Neueste zuerst. Format: Datum, welche Sitzung, was getan, was offen.
 
 ### 31.12.2026 — Cloud, Android
 
-**Getan:** Einschätzung zu Android in `docs/ANDROID.md`, auf Anfrage von
-Lilly Tablet. Kein Code. **Offen:** Kontoart entscheidet Mathias; Beginn
-erst nach dem Release von 3.2.0 und mit Mathias' Ja.
+**Getan:** Android-Testfassung 0.1.0 gebaut, liegt unter `docs/android/`
+(APK und Quelltext als Git-Paket), Beschreibung in `docs/ANDROID.md`.
+Apple-Code unverändert. **Offen:** Test am Tab M7, eigenes Repository, Kontoart.
 
 ### 30.12.2026 — Mac
 

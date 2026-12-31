@@ -1,8 +1,25 @@
 # Hippominder für Android — Einschätzung
 
-Stand 31.12.2026, Hippominder-Cloud-Sitzung, auf Anfrage von Lilly Tablet.
-**Nur Einschätzung. Nichts gebaut, nichts angemeldet, keine Freigabe.**
-Das Release 3.2.0 für iPhone, iPad und Uhr geht vor.
+**Gebaut am 31.12.2026: Testfassung 0.1.0**, mit Mathias' Ja (über Lilly
+Tablet). Nicht freigegeben sind Google-Konto, Bezahlen, Veröffentlichen und
+Tester anschreiben. Die Apple-App ist unverändert.
+
+- **App zum Installieren:** `docs/android/Hippominder-Test-0.1.0.apk` (1,7 MB,
+  Android 8 bis 16): `adb install -r Hippominder-Test-0.1.0.apk`
+- **Quelltext:** `git clone -b main docs/android/hippominder-android.bundle hippominder-android`.
+  Als Paket, weil Xcode lose Ordner in die App aufnähme und es noch kein
+  eigenes Repository gibt. Alles Weitere steht dort in `README.md`.
+
+**Geprüft:** 33 Tests; im Emulator mit Android 11 in 1024 × 600 gestartet,
+Beleuchtung geschaltet, Erinnerung kam um 9 Uhr bei beendeter App, Wecker
+steht nach Neustart und nach Update wieder. **Nicht geprüft:** echtes Gerät,
+Samsung, Foto wählen, Mail-App, Sicherungsdatei von einem echten iPhone.
+
+Mathias am 31.12. zum Konto: Er hat auch den MJ Onlinehandel als Firma,
+privat und Firmen haben derzeit dieselbe Anschrift. Die Kontoart ist damit
+noch nicht ausdrücklich entschieden.
+
+Ab hier die Einschätzung von vor dem Bau.
 
 ## 1. Was fest an Apple hängt
 
@@ -89,4 +106,3 @@ Vorschlag von Lilly Tablet, von hier aus passend: **Hippominder führt**
 und Vorbereitung des Google-Kontos. Android bekäme ein eigenes Repository,
 damit es der Apple-App nicht in die Quere kommt.
 
-**Beginn erst**, wenn 3.2.0 im App Store ist und Mathias ausdrücklich Ja sagt.
