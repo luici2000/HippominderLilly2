@@ -60,6 +60,13 @@ Merge von Hand.
 
 Neueste zuerst. Format: Datum, welche Sitzung, was getan, was offen.
 
+### 1.1.2027 — Cloud
+
+**Getan:** Bitte an die Lead ins Postfach gelegt: Jules und Gemini sollen
+den Code gegenlesen. Kein Code geändert.
+**Offen:** Die Lead ist aus der Cloud nicht direkt erreichbar, sie muss das
+Postfach lesen. Geprüft hat noch keine der beiden KIs.
+
 ### 31.12.2026 — Cloud, Android
 
 **Getan:** Android-Testfassung 0.1.0 gebaut, liegt unter `docs/android/`
